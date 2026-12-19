@@ -1,0 +1,403 @@
+@font-face {
+  font-family: Barlow;
+  src: url("/BarlowCondensed.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+section.legacy {
+  padding-bottom: 0;
+}
+.committeeDeck {
+  --gap: clamp(22px, 2vw, 32px);
+  padding-top: 8px;
+}
+.committeeDeck .reelTools {
+  margin-bottom: 0;
+}
+.committeeDeck h3 {
+  font-size: clamp(0.82rem, 1.1vw, 1.1rem);
+  text-transform: uppercase;
+  letter-spacing: 0.105em;
+}
+.committeeDeck h3 span {
+  font:
+    1.75em/1 Georgia,
+    serif;
+  color: var(--signal);
+}
+.deckViewport {
+  overflow: clip;
+  position: relative;
+  padding: 43px 0 clamp(65px, 6.6vw, 102px);
+}
+.deckViewport:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--bg),
+    transparent 4%,
+    transparent 96%,
+    var(--bg)
+  );
+  z-index: 2;
+}
+.cardTrain,
+.cardHand {
+  display: flex;
+  width: max-content;
+  flex: none;
+}
+.cardTrain {
+  will-change: transform;
+}
+.cardHand {
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+.cardFloat {
+  width: clamp(316px, 23vw, 382px);
+  aspect-ratio: 5/7;
+  position: relative;
+  container-type: inline-size;
+  animation: drift 5s ease-in-out infinite alternate;
+  --tilt: -1.65deg;
+}
+.cardFloat:nth-child(even) {
+  --tilt: 1.8deg;
+  animation-direction: alternate-reverse;
+}
+@keyframes drift {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+.blackSuit {
+  --suit: var(--ink);
+}
+.redSuit {
+  --suit: var(--signal);
+}
+.playingCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #65646a;
+  border-radius: 5cqw;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 78% at 50% 32%, #29292f80, transparent 83%),
+    linear-gradient(140deg, #1a1a1e, #0d0d10 68%);
+  color: #f7f4f0;
+  --rule: #f8eede47;
+  --small: #e1dddd;
+  --fine: #f6f1ed70;
+  box-shadow:
+    inset 0 0 0 3px #ffffff05,
+    0 18px 30px #0003;
+  transform: rotate(var(--tilt));
+  transition:
+    transform 0.34s cubic-bezier(0.15, 0.75, 0.2, 1),
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.playingCard.redSuit {
+  border-color: #ad2637;
+  background:
+    radial-gradient(ellipse at 50% 30%, #54111c88, transparent 76%),
+    linear-gradient(140deg, #230c12, #100b0e 68%);
+  --rule: #ff3e5657;
+  --fine: #ff6477a3;
+}
+[data-theme="light"] .playingCard {
+  color: #1b1819;
+  background: linear-gradient(155deg, #fffefc, #f6f2ec);
+  border-color: #999489;
+  --rule: #56453854;
+  --small: #3e3b3d;
+  --fine: #322b2a8a;
+  box-shadow: 0 9px 22px #32121817;
+}
+[data-theme="light"] .playingCard.redSuit {
+  background: linear-gradient(155deg, #fffcf9, #ffece8);
+  --rule: #ae0c2957;
+  --fine: #b2122c99;
+  border-color: #cd5264;
+}
+.playingCard:before {
+  content: "";
+  position: absolute;
+  inset: 2.1cqw;
+  border: 1px solid var(--rule);
+  border-radius: 3.4cqw;
+  pointer-events: none;
+}
+.rank,
+.pip,
+.agendaRank {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--suit);
+  font-variant-emoji: text;
+}
+.rank {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  font-size: 10.8cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.rank i {
+  font-size: 7.3cqw;
+  font-weight: 400;
+  font-style: normal;
+}
+.north {
+  top: 5.6cqw;
+  left: 5.5cqw;
+}
+.south {
+  bottom: 5.6cqw;
+  right: 5.5cqw;
+  transform: rotate(180deg);
+}
+.pip {
+  height: 54cqw;
+  width: 54cqw;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  position: relative;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font-size: 35cqw;
+  box-shadow: inset 0 0 0 1.5cqw transparent;
+  outline: 1px solid var(--rule);
+  outline-offset: 1.4cqw;
+  margin-bottom: 9cqw;
+}
+.pip:before {
+  content: "";
+  position: absolute;
+  inset: -9cqw;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--fine) 0deg 0.42deg,
+    transparent 0.54deg 4deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 83%,
+    #000 84%,
+    #0002 98%,
+    transparent
+  );
+}
+.pip:after {
+  content: "";
+  position: absolute;
+  inset: 2.1cqw;
+  border: 1px dashed var(--rule);
+  border-radius: 50%;
+}
+.playingCard strong {
+  font: 400 11.8cqw/1.24 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.cardFloat:nth-child(8) strong {
+  font-size: 8.95cqw;
+}
+.brief {
+  font:
+    500 4.44cqw/1.4 Barlow,
+    sans-serif;
+  color: var(--small);
+  margin-top: 3cqw;
+  max-width: 92%;
+  text-align: center;
+  text-wrap: balance;
+}
+.cardFloat:is(:nth-child(5), :nth-child(6)) .brief {
+  font-size: 4.15cqw;
+}
+.cue {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  position: absolute;
+  bottom: 8.2cqw;
+  font-size: 3.5cqw;
+  font-weight: 600;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    transform 0.25s,
+    opacity 0.25s;
+}
+.cue svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+.cardTrain:is(:hover, :has(:focus-visible)) .cardFloat,
+.cardTrain.isStill .cardFloat {
+  animation-play-state: paused;
+}
+.cardFloat:is(:hover, :has(:focus-visible)) {
+  z-index: 1;
+}
+.cardFloat:is(:hover, :has(:focus-visible)) .playingCard {
+  transform: translate3d(0, -12px, 0) rotate(0) scale(1.035);
+  border-color: #ff1834;
+  box-shadow:
+    0 0 0 1px #ff1730,
+    0 8px 35px #df002349,
+    inset 0 0 26px #e407251f;
+}
+.cardFloat:is(:hover, :has(:focus-visible)) .cue {
+  opacity: 1;
+  transform: none;
+}
+.agendaDialog {
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  inset: 0;
+  width: min(94vw, 560px);
+  max-width: none;
+  max-height: 96dvh;
+  overflow: visible;
+  padding: 0;
+  margin: auto;
+}
+.agendaDialog::backdrop {
+  background: #050305cd;
+  backdrop-filter: blur(8px);
+}
+.agendaSheet {
+  max-height: 93dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 4vw, 38px);
+  background:
+    radial-gradient(ellipse at top right, var(--wash), transparent 47%),
+    var(--panel);
+  border-radius: 20px;
+  border: 1px solid var(--signal);
+  box-shadow: 0 12px 72px #ef00152b;
+}
+.agendaTop,
+.agendaBottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.agendaRank {
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+}
+.agendaTop b {
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.agendaTop .icon {
+  margin-left: auto;
+}
+.agendaCopy {
+  margin-block: 22px 25px;
+  animation: rise 0.3s ease both;
+}
+.agendaCopy h3 {
+  display: block;
+  font: 400 clamp(27px, 4.2vw, 40px)/1.16 var(--display);
+  letter-spacing: 0.002em;
+  text-transform: uppercase;
+  margin-bottom: 27px;
+  text-wrap: balance;
+}
+.agendaCopy .official {
+  font: 500 clamp(18px, 2.2vw, 23px)/1.35 var(--serif);
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  margin: 12px 0 16px;
+}
+.agendaBottom {
+  padding-top: 16px;
+  border-top: 1px solid var(--stroke);
+  justify-content: space-between;
+  color: var(--dim);
+  font: 600 0.74rem monospace;
+}
+@media (max-width: 600px) {
+  .cardFloat {
+    width: min(82vw, 345px);
+  }
+  .deckViewport:after {
+    display: none;
+  }
+  .committeeDeck .reelTools {
+    gap: 8px;
+  }
+  .committeeDeck h3 {
+    letter-spacing: 0.065em;
+    font-size: 0.74rem;
+    gap: 6px;
+  }
+  .committeeDeck .viewAll {
+    font-size: 0.77rem;
+  }
+  .committeeDeck .viewAll svg {
+    display: none;
+  }
+  .agendaBottom {
+    gap: 5px;
+  }
+}
+@media (pointer: coarse) {
+  .cue {
+    opacity: 1;
+    transform: none;
+  }
+  .cue span {
+    display: none;
+  }
+  .cue:before {
+    content: "Tap for full agenda";
+  }
+  .cardTrain:hover:not(.isStill) .cardFloat {
+    animation-play-state: running;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deckViewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .cardFloat {
+    scroll-snap-align: start;
+  }
+  .cardTrain {
+    will-change: auto;
+  }
+  .cardFloat .playingCard,
+  .cardFloat:is(:hover, :focus-within) .playingCard {
+    transform: none;
+  }
+  .deckViewport:after,
+  .cardHand[aria-hidden] {
+    display: none;
+  }
+}

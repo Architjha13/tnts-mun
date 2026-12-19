@@ -1,0 +1,107 @@
+{
+  "edition": "Edition I",
+  "year": "2026",
+  "city": "New Delhi",
+  "venue": "Hansraj College",
+  "recap": "Conference recap",
+  "photos": [
+    {
+      "original": "954184144_1169573009301889_3439206208592540616_n.webp",
+      "file": "raised-placard.webp",
+      "caption": "A request to speak",
+      "alt": "A delegate holds up a TNTS MUN placard and a green pen in front of the panel.",
+      "position": 22
+    },
+    {
+      "original": "952373787_1543566114296338_8183204884461827315_n.webp",
+      "file": "floor-statement.webp",
+      "caption": "Taking the floor",
+      "alt": "A delegate in a charcoal blazer reads from a sheet beside a row of desks.",
+      "position": 42
+    },
+    {
+      "original": "958747771_1115773004875760_505928986831569397_n.webp",
+      "file": "country-placards.webp",
+      "caption": "Country delegations in session",
+      "alt": "Delegates sit behind placards for Saudi Arabia, Jordan and New Zealand in a sunlit room.",
+      "position": 50
+    },
+    {
+      "original": "954630145_1145793721595328_2547810890861755671_n.webp",
+      "file": "chairs-desk.webp",
+      "caption": "At the chair's desk",
+      "alt": "A panel member in glasses listens with a wooden gavel on the desk.",
+      "position": 44
+    },
+    {
+      "original": "957928946_858971663977663_1236367063368398760_n.webp",
+      "file": "podium.webp",
+      "caption": "Address at the podium",
+      "alt": "A speaker holds a microphone at an outdoor lectern beside a row of trophies.",
+      "position": 46
+    },
+    {
+      "original": "958085233_1207845315153716_1765345317039744536_n.webp",
+      "file": "committee-notes.webp",
+      "caption": "Keeping the record",
+      "alt": "Delegates take handwritten notes beside a TNTS folder.",
+      "position": 48
+    },
+    {
+      "original": "957158204_1512476257426003_50365006773645625_n.webp",
+      "file": "press-sketch.webp",
+      "caption": "The debate in ink",
+      "alt": "An artist sketches north and south India on either side of a drawing of the Constitution.",
+      "position": 60
+    },
+    {
+      "original": "958282131_1149642094565885_6543121666136542919_n.webp",
+      "file": "hands-up.webp",
+      "caption": "Hands in the air",
+      "alt": "Participants raise their hands and smile across the benches.",
+      "position": 55
+    },
+    {
+      "original": "958206814_1869238820882007_5883086297644961341_n.webp",
+      "file": "committee-floor.webp",
+      "caption": "The committee floor",
+      "alt": "A delegate in white reads to the panel across rows of laptops and country placards.",
+      "position": 50
+    },
+    {
+      "original": "958895591_1158212490165642_4844965065119772284_n.webp",
+      "file": "pink-pen.webp",
+      "caption": "A quiet moment to write",
+      "alt": "A delegate writes with a pink pen beside the classroom windows.",
+      "position": 45
+    },
+    {
+      "original": "958364631_1450054530444524_7008875207549634269_n.webp",
+      "file": "working-draft.webp",
+      "caption": "Working on a draft",
+      "alt": "A seated participant works on a laptop next to placards and a water bottle.",
+      "position": 50
+    },
+    {
+      "original": "958085193_2104959023540357_2556971169312577593_n.webp",
+      "file": "prepared-remarks.webp",
+      "caption": "Prepared remarks",
+      "alt": "A delegate holds a printed speech as the room faces the front.",
+      "position": 50
+    },
+    {
+      "original": "958895138_29927034840253288_8876927583372769984_n.webp",
+      "file": "phone-notes.webp",
+      "caption": "Speaking from notes",
+      "alt": "A standing delegate in a blue checked shirt reads from a phone.",
+      "position": 40
+    },
+    {
+      "original": "954184172_1638736518056202_6202306789576948053_n.webp",
+      "file": "team-selfie.webp",
+      "caption": "Between sessions",
+      "alt": "A group gathers for a selfie under the trees outside the committee rooms.",
+      "position": 50
+    }
+  ]
+}

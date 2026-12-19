@@ -1,0 +1,396 @@
+html:has(.bulletin) {
+  --ticker: 34px;
+}
+.bulletin {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  isolation: isolate;
+  background: #050506;
+  color: #fff;
+  height: 34px;
+  flex: none;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid #cb0b25;
+  display: flex;
+  align-items: center;
+}
+.bulletin + .siteHeader {
+  top: 34px;
+}
+.liveLight {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: #ff142c;
+  border-radius: 50%;
+  margin: 0 16px;
+  box-shadow: 0 0 9px #ff163e;
+}
+.liveLight:before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  outline: 1px solid #ff102e;
+  animation: ring 2.2s ease-out infinite;
+}
+.newsViewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 10px,
+    black calc(100% - 10px),
+    transparent
+  );
+}
+.newsRail,
+.newsGroup {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  flex: none;
+}
+.newsRail {
+  animation: broadcast 70s linear infinite;
+  will-change: transform;
+}
+.newsGroup span {
+  display: flex;
+  align-items: center;
+  gap: 37px;
+  padding: 0 30px 0 12px;
+  font:
+    700 12px/1.2 "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+.newsGroup span:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #ff1733;
+  transform: rotate(45deg);
+}
+.bulletin button {
+  height: 100%;
+  width: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.bulletin button:hover {
+  background: #b50721;
+}
+.bulletin button svg {
+  fill: currentColor;
+  width: 13px;
+  height: 13px;
+}
+.bulletin.stopped .newsRail {
+  animation-play-state: paused;
+}
+@keyframes broadcast {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.delegateTooltip {
+  position: relative;
+  display: inline-flex;
+}
+.delegateTooltip .btn:disabled {
+  pointer-events: none;
+  opacity: 0.85;
+}
+.delegateTooltip [role="tooltip"] {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  transform: translate(-50%, 5px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+  pointer-events: none;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--outline);
+  border-radius: 7px;
+  padding: 10px 13px;
+  font-size: 13px;
+  text-align: center;
+  width: 207px;
+  box-shadow: 0 4px 15px #0002;
+}
+.delegateTooltip:is(:hover, :focus, :focus-within) [role="tooltip"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.hero .delegateTooltip .btn {
+  padding-inline: 20px;
+}
+.hero .delegateTooltip .btn svg {
+  width: 16px;
+}
+.applicantFilters {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.applicantFilters label {
+  flex: 1 1 160px;
+}
+.applicantFilters label:first-child {
+  flex-grow: 2;
+}
+.applicantFilters .textLink {
+  padding-block: 10px;
+}
+.applicant p {
+  white-space: pre-wrap;
+}
+.applicant summary {
+  flex-wrap: wrap;
+}
+.applicant summary small {
+  width: 100%;
+}
+.applicant .badge {
+  text-transform: capitalize;
+}
+@media (max-width: 1150px) and (min-width: 971px) {
+  #main-links {
+    gap: 22px;
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 970px) {
+  .hero .row {
+    gap: 10px;
+  }
+  .hero .row .btn {
+    padding-inline: 14px;
+    font-size: 0.83rem;
+    gap: 7px;
+  }
+  .shade {
+    inset: calc(var(--top) + 34px) 0 0;
+  }
+}
+@media (max-width: 730px) {
+  .newsGroup span {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .liveLight {
+    margin: 0 12px;
+  }
+  .hero .row .btn {
+    flex: none;
+    font-size: 0.8rem;
+    padding-inline: 13px;
+    min-height: 46px;
+  }
+  .hero .row .delegateTooltip .btn {
+    padding-inline: 10px;
+  }
+  .delegateTooltip [role="tooltip"] {
+    left: auto;
+    right: 0;
+    transform: translateY(5px);
+  }
+  .delegateTooltip:is(:hover, :focus, :focus-within) [role="tooltip"] {
+    transform: none;
+  }
+}
+@media (max-width: 449px) {
+  .hero .row {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .hero .row .btn {
+    font-size: clamp(0.69rem, 3.23vw, 0.88rem);
+    flex: 1;
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  .hero .row .btn svg {
+    width: 15px;
+  }
+  .hero .row .delegateTooltip .btn {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 370px) {
+  .hero .row .delegateTooltip .btn svg {
+    display: none;
+  }
+  .hero .row .btn {
+    font-size: clamp(0.65rem, 3.25vw, 0.74rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .newsViewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .newsRail {
+    will-change: auto;
+  }
+  .newsGroup[aria-hidden],
+  .newsGroup span[aria-hidden],
+  .bulletin button {
+    display: none;
+  }
+}
+.gavelPointer {
+  display: none;
+}
+@media (pointer: fine) and (hover: hover) and (min-width: 731px) {
+  html[data-gavel],
+  html[data-gavel] *,
+  html[data-gavel] dialog::backdrop {
+    cursor: none !important;
+  }
+  html[data-gavel] :is(input, textarea, [contenteditable="true"]) {
+    cursor: text !important;
+  }
+  html[data-gavel] :is(select, option) {
+    cursor: auto !important;
+  }
+  .gavelPointer {
+    display: block;
+    pointer-events: none;
+    position: fixed;
+    z-index: 2147483647;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 0;
+    will-change: transform;
+  }
+  .gavelPointer span,
+  .gavelPointer span:before,
+  .gavelPointer i {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+  }
+  .gavelPointer span {
+    left: -4px;
+    top: -12px;
+    height: 30px;
+    width: 30px;
+    transform-origin: 88% 89%;
+  }
+  .gavelPointer span:before {
+    content: "";
+    inset: 0;
+    background: url(/images/gavel.svg) center/contain no-repeat;
+    filter: drop-shadow(0 1px 2px #0006);
+    transition:
+      transform 0.15s,
+      filter 0.15s;
+    transform-origin: 16% 40%;
+  }
+  .gavelPointer.aim span:before {
+    transform: scale(1.13);
+    filter: drop-shadow(0 0 3px #ff0a30);
+  }
+  .gavelPointer i {
+    inset: -17px auto auto -17px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    opacity: 0;
+    border: 2px solid #ff183b;
+    box-shadow: 0 0 8px #ff163d5e;
+  }
+}
+.applicantFilters label {
+  min-width: 0;
+}
+.applicantFilters select {
+  max-width: 100%;
+}
+.dossierRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  width: 100%;
+}
+.dossierRow:hover {
+  border-color: var(--accent);
+}
+.dossierRow > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.dossierRow small {
+  margin-top: 5px;
+}
+.reviewDrawer[open] {
+  padding: 0;
+  background: var(--panel);
+  color: var(--ink);
+  width: min(570px, 96vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: none;
+  margin: 0 0 0 auto;
+  position: fixed;
+  border: none;
+  overscroll-behavior: contain;
+  animation: drawerSlide 0.23s ease-out;
+}
+.reviewDrawer::backdrop {
+  background: #060609b8;
+}
+.reviewDrawer .panel {
+  border-radius: 0;
+  border: none;
+  margin: 0;
+  min-height: 100%;
+}
+.reviewDrawer .icon {
+  align-self: flex-end;
+}
+.reviewDrawer dl {
+  margin: 0;
+}
+.reviewDrawer dl div {
+  border-top: 1px solid var(--stroke);
+  padding-block: 12px;
+}
+.reviewDrawer dt {
+  font: 600 0.74rem var(--mono);
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.reviewDrawer dd {
+  white-space: pre-wrap;
+  margin: 4px 0 0;
+}
+@keyframes drawerSlide {
+  from {
+    transform: translateX(100%);
+  }
+}

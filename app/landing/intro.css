@@ -1,0 +1,328 @@
+.replayIntro {
+  font: 650 0.76rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  min-height: 40px;
+}
+.replayIntro:hover {
+  color: var(--accent);
+}
+.titleCurtain {
+  display: none;
+}
+[data-curtain] .titleCurtain {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0b080a;
+  color: #faf6ef;
+  z-index: 130;
+  animation: showSummit 5s linear forwards;
+}
+.titleCurtain:before,
+.titleCurtain:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 12svh;
+  background: #050506;
+  box-shadow: 0 0 2rem #0007;
+  animation: openCinema 0.6s cubic-bezier(0.65, 0, 0.45, 1) 4.4s forwards;
+}
+.titleCurtain:before {
+  top: 0;
+  --split: -102%;
+}
+.titleCurtain:after {
+  bottom: 0;
+  --split: 102%;
+}
+.titleFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  perspective: 105vw;
+  background: radial-gradient(
+    ellipse at center,
+    #3b0714 0%,
+    #17090d 36%,
+    #09080a 72%
+  );
+}
+.titleFrame:after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url("/images/grain.svg");
+  opacity: 0.1;
+  animation: titleAmbient 0.9s ease-in-out 3.5s both;
+  pointer-events: none;
+}
+.titleZoom {
+  display: grid;
+  place-items: center;
+  position: relative;
+  font: 400 min(9.2vw, 19svh)/1.25 var(--display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  animation: pullOut 3.5s linear both;
+}
+.titleExpand,
+.titleCuts {
+  grid-area: 1/1;
+  display: flex;
+}
+.titleExpand {
+  animation: lockIn 0.32s ease-in-out 1.8s both;
+}
+.titleExpand span {
+  display: flex;
+  align-items: center;
+}
+.titleExpand span + span {
+  animation: titleSpaces 1.45s cubic-bezier(0.22, 1, 0.36, 1) 2.05s both;
+}
+.titleExpand b,
+.titleExpand i {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.titleExpand b {
+  color: #f52340;
+  animation: printGlow 1.7s ease-out 1.8s both;
+}
+.titleExpand i {
+  display: block;
+  overflow: hidden;
+  animation: titleWiden 1.45s cubic-bezier(0.22, 1, 0.36, 1) 2.05s both;
+}
+.titleCuts {
+  position: relative;
+  display: grid;
+  animation: cutOff 0.32s ease-in-out 1.8s both;
+}
+.titleCuts span {
+  grid-area: 1/1;
+  color: transparent;
+  background-image: linear-gradient(120deg, #d43658, #bb253f), var(--shot);
+  background-blend-mode: multiply;
+  background-color: #fff;
+  background-size: cover;
+  background-position: 50% 45%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  opacity: 0;
+  animation: frameHold 100ms steps(1, end) var(--at) forwards;
+}
+.titleCuts span:last-child {
+  animation-name: frameLast;
+}
+.titleCuts:before {
+  content: "TNTS";
+  grid-area: 1/1;
+  color: #aa2335;
+}
+.titleFlare {
+  position: absolute;
+  top: 51%;
+  width: 80%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff002a 40%,
+    #fff7e9 50%,
+    #ff002a 60%,
+    transparent
+  );
+  filter: drop-shadow(0 0 5px #ff122d) drop-shadow(0 0 13px #ff122d);
+  animation: flareSweep 1.35s ease-in-out 2.05s both;
+}
+.titleStamp {
+  position: absolute;
+  top: calc(50% + min(7vw, 13svh) + 10px);
+  font: 600 clamp(0.68rem, 1vw, 1.1rem) var(--mono);
+  letter-spacing: 0.24em;
+  animation: stampIn 0.55s ease-out 2.95s both;
+}
+@keyframes frameHold {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes frameLast {
+  from, to { opacity: 1; }
+}
+@keyframes lockIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cutOff {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes pullOut {
+  0% {
+    transform: translateZ(76vw) scale(1.17);
+  }
+  51.428571% {
+    transform: translateZ(76vw) scale(1.08);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    transform: translateZ(0) scale(1);
+  }
+}
+@keyframes titleWiden {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 3.2em;
+  }
+}
+@keyframes titleSpaces {
+  from {
+    margin-left: 0;
+  }
+  to {
+    margin-left: 0.19em;
+  }
+}
+@keyframes printGlow {
+  0% {
+    text-shadow: 0 0 0.26em #ff063f;
+  }
+  100% {
+    text-shadow: 0 0 0.09em #ec0a3133;
+  }
+}
+@keyframes flareSweep {
+  0% {
+    transform: translateX(-75%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(75%);
+    opacity: 0;
+  }
+}
+@keyframes stampIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes titleAmbient {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.15; }
+}
+.titleFrame:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #8b142b40, transparent 65%);
+  pointer-events: none;
+  animation: crimsonPulse 0.9s ease-in-out 3.5s both;
+}
+@keyframes crimsonPulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+.skipIntro {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 3;
+  min-height: 44px;
+  padding: 0 8px;
+  font: 600 0.72rem var(--mono);
+  letter-spacing: 0.08em;
+  color: #faf6efb3;
+  animation: skipIn 0.3s ease-out 0.8s both;
+}
+.skipIntro:hover,
+.skipIntro:focus-visible { color: #faf6ef; }
+.skipIntro:focus-visible { outline: 1px solid #faf6ef; }
+@keyframes skipIn {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+@keyframes openCinema {
+  to {
+    transform: translateY(var(--split));
+  }
+}
+@keyframes showSummit {
+  0%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(1.09);
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-curtain="on"] .titleCurtain,
+  .titleCuts,
+  .titleFlare {
+    display: none;
+  }
+  [data-curtain="replay"] .titleCurtain {
+    animation: quietTitle 1.95s steps(1, end) forwards !important;
+  }
+  .titleCurtain:before,
+  .titleCurtain:after,
+  .titleFrame:before,
+  .titleFrame:after,
+  .titleZoom,
+  .titleExpand,
+  .titleExpand b,
+  .titleExpand i,
+  .titleStamp,
+  .skipIntro {
+    animation: none !important;
+  }
+  .titleExpand span + span {
+    animation: none !important;
+    margin-left: 0.19em;
+  }
+}
+@keyframes quietTitle {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,644 @@
+.applicationPage {
+  padding: clamp(21px, 3vw, 60px) 0 var(--space);
+  background:
+    radial-gradient(ellipse at 82% 30%, #b4072317, transparent 40%), var(--bg);
+  --issue: #ff6778;
+}
+[data-theme="light"] .applicationPage {
+  --issue: #ad0821;
+}
+.dossier {
+  width: min(91%, 1310px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  position: relative;
+  border: 1px solid var(--stroke);
+  background: var(--header);
+  box-shadow: 0 20px 100px #0002;
+  scroll-margin-top: 18px;
+}
+.dFocus,
+.receipt > div:first-child {
+  padding: clamp(24px, 3.2vw, 48px);
+  min-width: 0;
+}
+.dMast,
+.dProgress,
+.dActions,
+.dReview button,
+.mobilePass,
+.declaration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.dTag,
+.dProgress,
+.dStudio small,
+.mobilePass,
+.sealKey,
+.prefSlots span,
+.refCode,
+.essay small {
+  font: 650 0.73rem/1.5 var(--mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.dTag,
+.dProgress,
+.issue,
+.prefSlots button[aria-pressed="true"] span,
+.mobilePass {
+  color: var(--issue);
+}
+.fileType,
+.dStudio small,
+.dActions .dTag,
+.prefSlots span,
+.sealGroup small {
+  color: var(--dim);
+}
+.dProgress {
+  margin: clamp(20px, 2.5vw, 42px) 0 12px;
+  gap: 18px;
+}
+.dProgress > div {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+}
+.dProgress i {
+  height: 3px;
+  background: var(--stroke);
+  flex: 1;
+  transition: background 0.25s;
+}
+.dProgress .filled {
+  background: var(--signal);
+}
+.dossier h1 {
+  font: 760 clamp(1.55rem, 2.72vw, 2.78rem)/1.12 var(--head);
+  letter-spacing: -0.035em;
+  outline: none;
+}
+.dossier em {
+  color: var(--signal);
+  font-style: normal;
+}
+.dChapter {
+  display: grid;
+  gap: 20px;
+}
+.dSub {
+  margin-top: -7px;
+  font-size: 0.91rem;
+}
+.dPair,
+.prefSlots,
+.commitment > div,
+.departmentTiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.dField,
+.regionBox,
+.dOptions legend,
+.oath,
+.declaration {
+  font:
+    580 0.89rem/1.48 Inter,
+    sans-serif;
+  color: var(--ink);
+  min-width: 0;
+}
+.dOptions {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  outline: none;
+}
+.dOptions legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+.dOptions > div:not(.commitment > div) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.dField input,
+.dField textarea,
+.searchState input {
+  min-height: 46px;
+  border-radius: 4px;
+  background: var(--panel);
+  border-color: var(--stroke);
+  font-size: 1rem;
+}
+.dInput {
+  position: relative;
+  display: block;
+}
+.dInput b {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 600 0.94rem var(--mono);
+  color: var(--ink);
+  border-right: 1px solid var(--outline);
+  padding-right: 9px;
+}
+.d-phone input {
+  padding-left: 64px;
+}
+.dField textarea {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.55;
+}
+.essay small {
+  font-size: 0.66rem;
+  text-align: right;
+}
+.dOptions button,
+.departmentTiles button,
+.prefSlots button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  font:
+    560 0.83rem/1.3 Inter,
+    sans-serif;
+}
+.dossier button:is(:hover, :focus-visible):not(:disabled):not(.btn) {
+  border-color: var(--accent);
+}
+.dOptions button[aria-pressed="true"],
+.dPrefs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--issue);
+  background: var(--wash);
+  box-shadow: inset 0 0 0 0.5px var(--accent);
+}
+.dActions {
+  border-top: 1px solid var(--stroke);
+  padding-top: 19px;
+  margin-top: 25px;
+}
+.dActions .btn {
+  min-width: 120px;
+  min-height: 46px;
+}
+.issue {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.dossier [aria-invalid="true"] {
+  border-color: var(--accent);
+}
+.regionBox {
+  position: relative;
+}
+.searchState {
+  position: relative;
+  margin-top: 7px;
+}
+.searchState input {
+  padding-right: 32px;
+}
+.searchState svg {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  pointer-events: none;
+}
+.stateOptions {
+  position: absolute;
+  top: calc(100% + 4px);
+  width: 100%;
+  max-height: 215px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  z-index: 4;
+  background: var(--panel);
+  box-shadow: 0 20px 34px #0004;
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+}
+.stateOptions [role="option"],
+.stateOptions small {
+  padding: 11px 14px;
+  cursor: pointer;
+}
+.stateOptions [role="option"]:is(:hover, [aria-selected="true"]) {
+  background: var(--wash);
+  color: var(--issue);
+}
+.prefSlots,
+.departmentTiles,
+.commitment > div {
+  gap: 7px;
+}
+.prefSlots button,
+.commitment button {
+  flex-direction: column;
+  align-items: start;
+  gap: 4px;
+  text-align: left;
+  border-radius: 6px;
+}
+.prefSlots span {
+  font-size: 0.65rem;
+}
+.prefSlots button {
+  padding: 11px 13px;
+}
+.departmentTiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 9px;
+}
+.departmentTiles button,
+.skills button,
+.travel button {
+  font-size: 0.78rem;
+  padding: 7px 10px;
+}
+.departmentTiles button {
+  min-height: 51px;
+  border-radius: 4px;
+}
+.commitment small {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--dim);
+}
+.commitment button {
+  font-weight: 700;
+}
+.travel button {
+  border-radius: 5px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.travel > div {
+  flex-direction: column;
+}
+.dReview {
+  border-block: 1px solid var(--stroke);
+}
+.dReview button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 0.86rem;
+}
+.dReview button:last-child {
+  border-bottom: none;
+}
+.dReview span {
+  flex: 1;
+}
+.dReview u {
+  color: var(--dim);
+}
+.dReview svg {
+  width: 16px;
+  color: var(--issue);
+}
+.declaration {
+  cursor: pointer;
+  flex-direction: row;
+  justify-content: start;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  padding: 16px;
+  border-radius: 5px;
+}
+.declaration:has(:checked) {
+  border-color: var(--accent);
+}
+.declaration input {
+  flex: none;
+}
+.sealKey {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+  border: 1px solid #ef2648;
+  min-height: 84px;
+  border-radius: 6px;
+  padding: 12px 18px;
+  background: radial-gradient(ellipse at center, #570717, #210a11);
+  color: #fff;
+  font-size: clamp(0.74rem, 1vw, 0.96rem);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.3s;
+}
+.sealKey:disabled {
+  opacity: 1;
+  border-color: var(--stroke);
+  background: var(--panel);
+  color: var(--dim);
+}
+.sealKey.charging {
+  animation: sealPulse 1.5s ease-in forwards;
+}
+.sealRing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 51px;
+  height: 51px;
+  flex: none;
+}
+.sealRing svg:first-child {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  position: absolute;
+}
+.sealRing svg:last-child {
+  width: 25px;
+  height: 25px;
+}
+.sealRing circle + circle {
+  transition: stroke-dashoffset 0.36s cubic-bezier(0.2, 1.6, 0.5, 1);
+}
+.charging circle + circle {
+  transition: none;
+}
+.sealGroup small {
+  margin-top: 10px;
+  text-align: center;
+}
+@keyframes sealPulse {
+  0% {
+    box-shadow: 0 0 0 #dd052a00;
+  }
+  80% {
+    box-shadow: 0 0 30px #ee0e3650;
+  }
+  83%,
+  91%,
+  97% {
+    transform: translateX(0.9px);
+  }
+  86%,
+  94%,
+  99% {
+    transform: translateX(-0.9px);
+  }
+  100% {
+    box-shadow: 0 0 40px #ee0e3680;
+  }
+}
+.dStudio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  align-self: start;
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--top) + var(--ticker, 34px) + 12px);
+  padding: 30px 6%;
+  min-height: 620px;
+  background:
+    radial-gradient(ellipse at 48% 47%, #a1082840, transparent 72%),
+    linear-gradient(var(--guide) 1px, transparent 1px),
+    linear-gradient(90deg, var(--guide) 1px, transparent 1px), var(--bg);
+  background-size:
+    auto,
+    40px 40px,
+    40px 40px,
+    auto;
+  border-left: 1px solid var(--edge);
+}
+.dStudio .dTag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dStudio i {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--signal);
+  box-shadow: 0 0 13px var(--signal);
+}
+.passHolder {
+  width: min(94%, 395px);
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+  position: relative;
+}
+.passPrint {
+  width: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow:
+    0 25px 55px #0006,
+    0 0 0 1px #b3a1ac47;
+  background: #0c0a0c;
+  position: relative;
+}
+.passPrint:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, transparent 30%, #ffffff09 40%, transparent 55%),
+    url(/images/grain.svg);
+  opacity: 0.16;
+}
+.passArt {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.passArt image {
+  mix-blend-mode: screen;
+}
+.dStudio small {
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+}
+.dStudio .passHolder {
+  max-width: clamp(302px, 54svh, 390px);
+}
+.mobilePass {
+  display: none;
+}
+.dPreview {
+  width: min(96%, 400px);
+  background: var(--header);
+  color: var(--ink);
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  padding: 14px 12px;
+  max-height: 94dvh;
+  overflow: auto;
+}
+.dPreview::backdrop {
+  background: #090709d9;
+}
+.dPreview .icon {
+  margin: 0 0 10px auto;
+  display: flex;
+}
+.dPreview .passHolder {
+  margin: auto;
+}
+.receipt {
+  align-items: center;
+  padding: 40px 3%;
+  background:
+    radial-gradient(ellipse at 74% 30%, #af082a25, transparent 54%),
+    var(--header);
+}
+.receipt h1 {
+  font-size: clamp(2.25rem, 5.2vw, 5rem);
+  margin-block: 20px;
+}
+.receipt p {
+  max-width: 460px;
+  margin-bottom: 22px;
+}
+.receipt .passHolder {
+  margin: auto;
+}
+.receipt .refCode {
+  color: var(--ink);
+  font-size: 1.1rem;
+  max-width: 100%;
+  letter-spacing: 0.04em;
+}
+.receipt .passArt g[transform^="rotate"] {
+  transform-origin: 383px 665px;
+  animation: sealed 0.43s cubic-bezier(0.27, 0.9, 0.2, 1.2) both;
+}
+@keyframes sealed {
+  from {
+    opacity: 0;
+    transform: scale(2.7) rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+@media (max-width: 1100px) {
+  .dPair {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .dFocus {
+    padding: 24px;
+  }
+  .departmentTiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 850px) {
+  .dossier {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+  }
+  .dStudio,
+  .fileType {
+    display: none;
+  }
+  .mobilePass {
+    display: flex;
+    gap: 6px;
+    min-height: 40px;
+  }
+  .dProgress {
+    margin-top: 14px;
+  }
+  .dFocus {
+    padding: 16px clamp(14px, 4vw, 32px) 24px;
+  }
+  .receipt {
+    padding: 24px 5%;
+  }
+  .receipt > div:first-child {
+    padding: 0 0 28px;
+  }
+  .dChapter {
+    gap: 17px;
+  }
+  .dSub {
+    font-size: 0.84rem;
+  }
+  .dTag,
+  .mobilePass,
+  .dProgress {
+    font-size: 0.66rem;
+    letter-spacing: 0.045em;
+  }
+  .dMast {
+    gap: 5px;
+  }
+  .dOptions button,
+  .departmentTiles button {
+    min-height: 44px;
+  }
+  .dActions .btn {
+    min-width: 0;
+    padding: 0 16px;
+  }
+  .prefSlots button {
+    padding: 10px;
+  }
+  .prefSlots span {
+    font-size: 0.58rem;
+  }
+}
+@media (max-width: 500px) {
+  .commitment > div {
+    grid-template-columns: 1fr;
+  }
+  .dOptions button {
+    padding: 8px 12px;
+  }
+  .sealKey {
+    gap: 10px;
+    padding-inline: 10px;
+  }
+  .dTag,
+  .mobilePass {
+    font-size: 0.625rem;
+  }
+  .dReview button {
+    gap: 7px;
+  }
+  .dField,
+  .oath,
+  .dOptions legend {
+    font-size: 0.86rem;
+  }
+}

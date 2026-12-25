@@ -83,6 +83,7 @@ export function WaitlistAdmin({ initial }: { initial: WaitlistPage | null }) {
               <div>
                 <strong>{row.full_name}</strong>
                 <small>{row.email}</small>
+                <small>{row.unsubscribed_at ? "Unsubscribed" : "Subscribed"} · Welcome: {row.welcome_delivery || "No log"}</small>
               </div>
               <span>{row.whatsapp_number || "No WhatsApp number"}</span>
               <time dateTime={row.created_at}>

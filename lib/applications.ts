@@ -289,6 +289,12 @@ type Stored = z.output<typeof application>;
 export type Application = { [K in keyof Stored]: Stored[K] | null } & {
   id: string;
   application_code: string;
+  last_emailed_status: string | null;
+  last_emailed_at: string | null;
+  accepted_delivery: string | null;
+  rejected_delivery: string | null;
+  receipt_delivery: string | null;
+  accepted_department: string | null;
   status: (typeof statuses)[number];
   created_at: string;
   updated_at: string;

@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "npm run check && npm test && next build --webpack",
+    "build": "npm ci --no-audit && npm run check && npm test && next build --webpack && npm install --prefix /tmp/tnts-browser --no-audit --ignore-scripts --no-fund @sparticuz/chromium playwright-core && cp preview-smoke.mjs /tmp/tnts-browser/ && node /tmp/tnts-browser/preview-smoke.mjs",
     "start": "next start",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "tsc --noEmit"

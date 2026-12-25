@@ -12,6 +12,7 @@ import {
 import { requireAccount, collect } from "@/lib/db";
 import { WaitlistAdmin } from "../waitlist";
 import { readWaitlist } from "../waitlist-action";
+import { Announcements } from "../announcements";
 import { Applicants } from "../applicants";
 import { Queue, Conference, Departments } from "../admin";
 import { Work, Board } from "../staff";
@@ -62,6 +63,7 @@ const tabs = {
     ["overview", "Registrations"],
     ["secretariat", "Secretariat Applications"],
     ["waitlist", "Waitlist"],
+    ["announcements", "Announcements"],
     ["conference", "Conference"],
     ["departments", "Departments"],
   ],
@@ -125,6 +127,11 @@ export default async function Dashboard({ params, searchParams }: PageProps) {
     if (tab === "guides") return <Guides list={list} />;
     if (tab === "schedule") return <Schedule slots={await slots()} />;
     if (role === "admin") {
+      if (tab === "announcements") {
+        const {data,error}=await db.rpc("mail_overview");
+        if (error || !data) return <p role="alert">Announcements unavailable. Refresh to retry.</p>;
+        return <Announcements audience={data.audience} campaigns={data.campaigns} />;
+      }
       if (tab === "waitlist")
         return <WaitlistAdmin initial={await readWaitlist("", 1)} />;
       if (tab === "secretariat") return <Applicants db={db} filters={q} />;

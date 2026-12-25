@@ -259,7 +259,8 @@ export function Print({
               loading="lazy"
               decoding="async"
             />
-            {front && !desk && !quiet && (
+            {/* Keep the first client render identical to the server on reduced-motion devices. */}
+            {front && !desk && (
               <motion.span style={{ x: glint }} className="printGloss" />
             )}
           </motion.span>

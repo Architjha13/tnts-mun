@@ -616,3 +616,7 @@ html:has(.printViewer[open]) {
     justify-content: center;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .printGloss { display: none; }
+}

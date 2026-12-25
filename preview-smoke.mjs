@@ -14,6 +14,10 @@ try {
     const r=await fetch(base+path,{redirect:"manual",...(post?{headers:{"Content-Type":"application/json"},method:"POST",body:"{}"}:{})});
     console.log("SMOKE",path,r.status);assert.equal(r.status,status); if(path==="/admin") assert(r.headers.get("location").endsWith("/login"));
  }
+ for(const path of ["/api/waitlist","/api/secretariat/apply"]) {
+  const res=await fetch(base+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{},website:"spam"})});
+  assert.equal(res.status,200);
+ }
  for(const path of fs.readdirSync(".next/static",{recursive:true}).filter(s=>s.endsWith(".js"))) {
    const code=fs.readFileSync(".next/static/"+path,"utf8");
    assert(!/GMAIL_APP_PASSWORD|SECRETARIAT_WHATSAPP_URL|EMAIL_UNSUBSCRIBE_SECRET|SUPABASE_SERVICE_ROLE_KEY|TNTS_MAIL_KEY/.test(code));
@@ -32,7 +36,7 @@ try {
    page.setDefaultTimeout(25000);
 
    await page.goto(base,{waitUntil:"domcontentloaded"});
-   console.log("SMOKE loaded DOM",width); await page.waitForTimeout(1250);
+   console.log("SMOKE loaded DOM",width); await page.waitForFunction(()=>document.querySelector('.delhiTime time')?.textContent.match(/\d/));
    if(width===1440 && await page.locator(".skipIntro").isVisible()) await page.locator(".skipIntro").click();
    assert.equal(await page.locator(".playingCard").count(),16);
    assert(await page.locator("#committees").innerText().then(t=>t.toUpperCase().includes("CHAPTER I ARCHIVE")));
@@ -48,7 +52,7 @@ try {
      await page.locator(".agendaDialog").waitFor({state:"hidden"});
    }
    await page.goto(base+"/secretariat-apply",{waitUntil:"domcontentloaded"});
-   assert.equal(await page.locator("input.intakeTrap").count(),1);
+   await page.waitForFunction(()=>document.querySelector('.delhiTime time')?.textContent.match(/\d/)); assert.equal(await page.locator("input.intakeTrap").count(),1);
 
    await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});
  }

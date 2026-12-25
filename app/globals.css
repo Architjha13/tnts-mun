@@ -755,3 +755,5 @@ progress {
     scroll-behavior: auto !important;
   }
 }
+
+form input.intakeTrap { position:absolute !important; inset-inline-start:-10000px !important; width:1px !important; height:1px !important; opacity:0; pointer-events:none; }

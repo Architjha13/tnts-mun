@@ -1,5 +1,4 @@
 "use server";
-import { reviewStatus } from "@/lib/applications";
 import { delegatesOpen } from "@/lib/season";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
@@ -63,12 +62,6 @@ export async function save(
       }
       if (profile.role !== "admin") return null;
       switch (command) {
-        case "secretariatReview":
-          return db
-            .from("secretariat_applications")
-            .update({ status: reviewStatus.parse(f.status) })
-            .eq("id", id())
-            .eq("updated_at", version());
         case "review": {
           const status = z
             .enum(["approved", "changes_requested", "allotted"])

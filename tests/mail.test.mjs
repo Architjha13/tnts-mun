@@ -1,3 +1,4 @@
+import { application, departments } from "../lib/applications.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
@@ -43,6 +44,40 @@ test("Gateway, profile lock, admin decisions, broadcast claims, suppression and 
   await assert.rejects(overview());
   await assert.rejects(dispatch("test"));
   await run(`set request.jwt.claim.sub='${admin}'`);
+  const input = {
+  full_name: "Test Applicant",
+  email: " User@Example.invalid ",
+  phone: "9000000000",
+  dob: "02/29/2008",
+  gender: "Prefer not to say",
+  city: "New Delhi",
+  state: "Delhi (NCT)",
+  strongest_area: "Operations",
+  commitment_level: "Balanced",
+  willing_to_travel: "",
+  was_referred: "No",
+  referred_by: "",
+  declaration_accepted: true,
+  standards_agreed: true,
+  institution: "Test College",
+  grade_year: "Year 1",
+  primary_department: departments[2],
+  secondary_department: departments[5],
+  department_strengths: "First event",
+  portfolio_url: "",
+  why_join: "I enjoy organising conferences.",
+};
+  const clean=application.parse(input);
+  const entry=(await db.query("insert into secretariat_applications("+Object.keys(clean).join(",")+") values("+Object.keys(clean).map((_,i)=>"$"+(i+1)).join(",")+")",[...Object.values(clean)])).rows;
+  const a=(await db.query("select * from secretariat_applications")).rows[0];
+  const accept={id:a.id,kind:"accepted",department:clean.primary_department,send:true,version:a.updated_at,ready:true};
+  const version=async()=>(await db.query("select updated_at::text as v from secretariat_applications")).rows[0].v;
+  accept.version=await version();
+  assert.equal((await dispatch("decision",accept)).state,"sending");
+  assert.equal((await dispatch("finish",{id:a.id,kind:"accepted",outcome:"sent"})).state,"sent");
+  assert.equal((await dispatch("decision",{...accept,version:await version()})).state,"duplicate");
+  assert.equal((await dispatch("decision",{...accept,version:await version(),kind:"rejected",send:false})).state,"saved");
+  assert.equal((await db.query("select last_emailed_status s from secretariat_applications")).rows[0].s,"accepted");
   const post={campaign,subject:'Test',body:'Test release',expected:2};
   assert.equal((await dispatch("create",post)).state,"queued");
   assert.equal((await dispatch("create",{...post,campaign:randomUUID()})).state,"duplicate");
@@ -61,4 +96,21 @@ test("Gateway, profile lock, admin decisions, broadcast claims, suppression and 
 });
 test("CSV resists invisible formula prefixes",()=>{
   assert(toCsv([{full_name:"\u200b\t=1"}]).includes("'\u200b\t=1"));
+});
+
+import { signedId, verifyId, letter } from "../src/lib/letters.ts";
+test("Every email escapes user input, includes plain text and isolates private links",()=>{
+  const secret="x".repeat(32), invite="https://chat.whatsapp.com/Example";
+  const id=randomUUID(), token=signedId(id,secret);
+  assert.equal(verifyId(token,secret),id);
+  assert.equal(verifyId(token+"x",secret),null);
+  assert.equal(verifyId(token,"z".repeat(32)),null);
+  for(const kind of ["test","broadcast","welcome","receipt","accepted","rejected"]) {
+    const m=letter(kind,{id,name:"<img> & Pat",code:"TNTS-27-1234",department:"Tech & Web",subject:"<img>",body:"<img>\nLine 2"},secret,invite);
+    assert(!m.html.includes("<img>"));
+    assert(m.html.includes("&lt;img&gt;"));
+    assert(m.text.includes("Pat"));
+    assert.equal(m.html.includes(invite),kind==="accepted");
+    assert.equal(m.html.includes(token),kind==="welcome"||kind==="broadcast");
+  }
 });

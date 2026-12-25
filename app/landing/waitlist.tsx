@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { placeholders } from "@/lib/model";
 import { waitlistEntry } from "@/lib/waitlist";
-import { joinWaitlist } from "./waitlist-action";
 import { MagneticButton } from "./effects";
 
 function WaitForm() {
@@ -30,7 +29,12 @@ function WaitForm() {
     setBusy(true);
     lock.current = true;
     try {
-      const result = await joinWaitlist(data);
+      const website = data.get("website");
+      data.delete("website");
+      const result = await fetch("/api/waitlist", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: Object.fromEntries(data), website }),
+      }).then(r => r.json());
       if (result.success) {
         setDone(true);
         return;
@@ -71,6 +75,7 @@ function WaitForm() {
         if (error) setError("");
       }}
     >
+      <input name="website" type="text" tabIndex={-1} aria-hidden="true" autoComplete="off" className="intakeTrap" />
       <label>
         Full name
         <input

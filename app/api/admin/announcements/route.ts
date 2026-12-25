@@ -1,3 +1,4 @@
+import { containsGroupInvite } from "@/src/lib/letters";
 import { z } from "zod";
 import { adminPost, fail, reply } from "@/src/lib/api";
 import { configured, deliver, dispatch, testMessage } from "@/src/lib/mailer";
@@ -13,6 +14,8 @@ const schema=z.discriminatedUnion("action",[
   z.strictObject({action:z.literal("batch"),campaign:z.uuid()}),
 ]);
 export const POST=adminPost(schema,async(db,data)=>{
+  if (data.action !== "batch" && [data.subject,data.body].some(containsGroupInvite))
+    return fail("Remove WhatsApp group invites from waitlist announcements.");
   if(data.action==="test") return reply({state:await testMessage(db,data.subject,data.body)});
   if(!configured("broadcast")) return reply({state:"configuration"});
   if(data.action==="create") {

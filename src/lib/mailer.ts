@@ -7,11 +7,9 @@ import type { DB } from "@/lib/db";
 const official = "theneartouchsummit@gmail.com";
 const user = process.env.GMAIL_USER?.trim().toLowerCase() || official;
 const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g,"");
-const invite = process.env.SECRETARIAT_WHATSAPP_URL?.trim() || "";
 const secret = process.env.EMAIL_UNSUBSCRIBE_SECRET || "";
 export function configured(kind: Kind) {
   if (user!==official || !pass) return false;
-  if (kind==="accepted") return /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]+(?:\?[A-Za-z0-9_=&%-]+)?$/.test(invite);
   return !["welcome","broadcast"].includes(kind) || secret.length>=32;
 }
 function transport() {
@@ -28,7 +26,7 @@ export async function dispatch(db: DB, op: string, payload: Record<string,unknow
   return data as Job & {state:string};
 }
 
-async function send(kind:Kind,job:Job) {
+async function send(kind:Kind,job:Job,invite = "") {
   if (!z.email().max(254).safeParse(job.email).success) return "failed";
   try {
     const message=letter(kind,job,secret,invite);
@@ -51,10 +49,12 @@ export async function testMessage(db:DB, subject:string, body:string) {
   if(quota.state!=="sending") return quota.state;
   return send("test",{id:"",email:official,name:"TNTS team",subject,body});
 }
-export async function deliver(db:DB,kind:Exclude<Kind,"test">,input:Record<string,unknown>,op="claim") {
+export async function deliver(db:DB,kind:Exclude<Kind,"test">,input:Record<string,unknown>,op="claim",invite="") {
+  if (kind==="accepted" && (op!=="decision" || input.send!==true || !invite))
+    throw Error("Acceptance delivery unavailable");
   const job=await dispatch(db,op,{...input,kind,ready:configured(kind)});
   if(job.state!=="sending") return job.state;
-  const outcome=await send(kind,job);
+  const outcome=await send(kind,job,kind==="accepted" ? invite : "");
   try {
     return (await dispatch(db,"finish",{kind,id:job.id,campaign:input.campaign,outcome})).state;
   } catch {

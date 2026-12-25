@@ -21,8 +21,21 @@ export function verifyId(value: string, secret: string) {
 const escape = (s: string) => s.replaceAll("&","&amp;").replaceAll("<","&lt;")
   .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 
+export function containsGroupInvite(value: string) {
+  return /chat\.whatsapp\.com\//i.test(value);
+}
+
+export function validInvite(value: string) {
+  return /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{20,32}(?:\?[A-Za-z0-9_=&%-]+)?$/.test(value);
+}
+
 export function letter(kind: Kind, job: Job, secret: string, invite: string) {
-  const {name,code,department}=job;
+  const {code,department}=job;
+  const name = containsGroupInvite(job.name) ? "there" : job.name;
+  if ((kind === "broadcast" || kind === "test") &&
+      [job.subject,job.body].some(value => containsGroupInvite(value || ""))) {
+    throw Error("Group invites are restricted to acceptance mail");
+  }
   const origin="https://tnts-mun.vercel.app";
   const unsubscribe=kind==="welcome" || kind==="broadcast"
     ? origin+"/api/waitlist/unsubscribe?token="+signedId(job.id,secret) : "";
@@ -43,7 +56,7 @@ export function letter(kind: Kind, job: Job, secret: string, invite: string) {
         "Keep this reference with your Candidate Pass. Our team will review your answers and contact you by email about the next step."];
       break;
     case "accepted":
-      if (!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]+(?:\?[A-Za-z0-9_=&%-]+)?$/.test(invite)) throw Error("Invite unavailable");
+      if (!validInvite(invite)) throw Error("Invite unavailable");
       subject="Welcome to the Chapter II Secretariat";
       title="Welcome to the team.";
       lines=["Congratulations! You've been selected for the Chapter II Secretariat in "+department+".",

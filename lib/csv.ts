@@ -55,11 +55,6 @@ const secretariatFields = [
   "status",
   "created_at",
   "updated_at",
-  "last_emailed_status",
-  "last_emailed_at",
-  "receipt_delivery",
-  "accepted_delivery",
-  "rejected_delivery",
 ];
 export function toCsv(
   rows: Record<string, unknown>[],

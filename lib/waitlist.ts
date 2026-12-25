@@ -31,5 +31,5 @@ export const waitlistEntry = z.object({
 export type WaitlistPage = {
   total: number;
   matches: number;
-  rows: (z.infer<typeof waitlistEntry> & { id: string; created_at: string })[];
+  rows: (z.infer<typeof waitlistEntry> & { id: string; created_at: string; welcome_delivery: string | null; unsubscribed_at: string | null })[];
 };

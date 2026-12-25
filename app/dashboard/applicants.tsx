@@ -12,7 +12,10 @@ import {
   statuses,
   type Application,
 } from "@/lib/applications";
-import { Form, Export } from "./form";
+import { Export } from "./form";
+import { Review } from "./review";
+import { configured } from "@/src/lib/mailer";
+import { timeInDelhi } from "@/lib/model";
 
 const filtersList = {
   state: { label: "State or UT", options: regions },
@@ -161,6 +164,10 @@ export async function Applicants({
                   {r.application_code} · {r.primary_department} /{" "}
                   {r.secondary_department}
                 </small>
+                <small>
+                  Receipt: {r.receipt_delivery || "No log"} · Last result: {r.last_emailed_at
+                    ? r.last_emailed_status + " · " + timeInDelhi(r.last_emailed_at) : "None"}
+                </small>
               </span>
               <span className="badge">{r.status}</span>
             </>
@@ -226,20 +233,10 @@ export async function Applicants({
               Portfolio · {r.portfolio_url} <ArrowUpRight size={16} />
             </a>
           )}
-          <Form
-            label="Update status"
-            command="secretariatReview"
-            key={r.updated_at}
-          >
-            <input type="hidden" name="id" value={r.id} />
-            <input type="hidden" name="version" value={r.updated_at} />
-            <label>
-              Application status
-              <select name="status" required defaultValue={r.status}>
-                <StatusOptions />
-              </select>
-            </label>
-          </Form>
+          <Review id={r.id} version={r.updated_at} current={r.status}
+            primary={r.primary_department!} secondary={r.secondary_department!}
+            assigned={r.accepted_department} accepted={r.accepted_delivery}
+            rejected={r.rejected_delivery} canAccept={configured("accepted")} />
         </DossierDrawer>
       ))}
       <div className="row">

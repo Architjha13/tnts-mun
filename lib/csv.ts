@@ -22,7 +22,7 @@ const fields = [
 ];
 function quote(value: unknown) {
   let s = String(value ?? "");
-  if (/^(?:[\t\r\n]|\s*[=+@\-＝＋＠－])/.test(s)) s = "'" + s;
+  if (/^(?:[\t\r\n]|[\s\x00-\x1f\u200b-\u200f\u202a-\u202e\u2060-\u206f]*[=+@\-＝＋＠－])/.test(s)) s = "'" + s;
   return '"' + s.replaceAll('"', '""') + '"';
 }
 const secretariatFields = [
@@ -62,7 +62,7 @@ export function toCsv(
 ) {
   const columns =
     scope === "waitlist"
-      ? ["id", "full_name", "email", "whatsapp_number", "created_at"]
+      ? ["id", "full_name", "email", "whatsapp_number", "created_at", "unsubscribed_at", "welcome_delivery"]
       : scope
         ? secretariatFields
         : fields;

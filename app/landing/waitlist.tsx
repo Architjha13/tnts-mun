@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { placeholders } from "@/lib/model";
 import { waitlistEntry } from "@/lib/waitlist";
-import { joinWaitlist } from "./waitlist-action";
 import { MagneticButton } from "./effects";
 
 function WaitForm() {
@@ -30,7 +29,12 @@ function WaitForm() {
     setBusy(true);
     lock.current = true;
     try {
-      const result = await joinWaitlist(data);
+      const website = data.get("website");
+      data.delete("website");
+      const result = await fetch("/api/waitlist", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: Object.fromEntries(data), website }),
+      }).then(r => r.json());
       if (result.success) {
         setDone(true);
         return;
@@ -71,6 +75,7 @@ function WaitForm() {
         if (error) setError("");
       }}
     >
+      <input name="website" type="text" tabIndex={-1} aria-hidden="true" autoComplete="off" className="intakeTrap" />
       <label>
         Full name
         <input
@@ -134,14 +139,14 @@ export function Waitlist() {
     <section id="waitlist" aria-labelledby="dropTitle" tabIndex={-1}>
       <div className="wrap waitWrap">
         <div data-reveal="" className="dropIntro">
-          <div className="micro">[ FIRST-DROP WAITLIST ]</div>
+          <div className="micro">[ CHAPTER II // FIRST-DROP WAITLIST ]</div>
           <h2 id="dropTitle">
             Don't Miss <em>the Drop.</em>
           </h2>
           <p>
-            Public delegate registrations haven't opened yet. Lock in your spot
-            on the priority list for first-wave committee allotments and launch
-            alerts.
+            Get Chapter II committee announcements, competition formats and
+            registration dates by email. Delegate registration opens later.
+            Joining the waitlist does not reserve a seat.
           </p>
         </div>
         <WaitForm />

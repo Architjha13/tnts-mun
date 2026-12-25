@@ -107,6 +107,7 @@ function Agenda({
           </button>
         </div>
         <div className="agendaCopy" aria-live="polite" key={card.index}>
+          <div className="micro archiveTag">[ CHAPTER I // 2026 AGENDA ]</div>
           <h3 id="agenda-name">{card.name}</h3>
           <div className="kicker">Official agenda</div>
           <p className="official">{card.agenda}</p>
@@ -141,7 +142,8 @@ export function CommitteeDeck() {
   const track = useReel(paused || current !== null, false, 67000);
   return (
     <div id="committees" className="committeeDeck ruled" tabIndex={-1}>
-      <Watermark text="CHAPTER II" reverse />
+      <Watermark text="CHAPTER I" reverse />
+      <div className="wrap micro archiveTag">[ CHAPTER I ARCHIVE // 2026 ]</div>
       <div className="wrap reelTools" data-reveal="">
         <h3>
           <span aria-hidden="true">♠</span> The committees
@@ -158,6 +160,10 @@ export function CommitteeDeck() {
         <button type="button" className="viewAll" onClick={() => open(0)}>
           All agendas <ArrowUpRight />
         </button>
+      </div>
+      <div className="wrap archiveNote">
+        Chapter I Archive — Chapter II committees &amp; new competition formats
+        (MUN, Debates, Moot Court, Youth Parliament &amp; more) dropping soon.
       </div>
       <div className="deckViewport">
         <div

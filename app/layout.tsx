@@ -28,7 +28,7 @@ const mono = localFont({
 });
 const title = "The Near Touch Summit | TNTS MUN";
 const description =
-  "Join the second edition of The Near Touch Summit Model United Nations. Apply to the Secretariat and explore all eight Edition I agendas.";
+  "Chapter II brings MUN, Debates, Moot Court and Youth Parliament to The Near Touch Summit. Apply to the Secretariat, join the waitlist or explore Chapter I (2026).";
 export const metadata: Metadata = {
   metadataBase: siteURL,
   title: { default: title, template: "%s | TNTS MUN" },

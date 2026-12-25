@@ -24,15 +24,31 @@ For editing use `npm run dev`. The site uses the Supabase publishable key, RLS a
 
 ## Edition II
 
-- While delegate intake is paused, **Opening Soon** links to `/#waitlist`. A waitlist entry saves launch contact details only. It creates no account, registration or seat. The form confirms on screen. The team can use the CSV for launch alerts. No email or WhatsApp campaign is sent automatically.
+- While delegate intake is paused, **Opening Soon** links to `/#waitlist`. A waitlist entry saves launch contact details only. It creates no account, registration or seat. The form confirms on screen. New members get an email with a signed unsubscribe link. Use the Announcements tab for future releases.
 - **Admin > Waitlist** at `/dashboard/admin?tab=waitlist` shows the total. Search checks name, email and WhatsApp via a server action. The export includes the whole list. Only admins can read or delete rows. Limit access to downloaded contact lists.
 - Update `OFFICIAL_CONTACT_EMAIL` in `app/landing/community.tsx` for the footer mailbox. The optional WhatsApp community invite is separate from the waitlist. Edit the two conference days and FAQ in `src/data/weekend.ts`.
 - The Google Fonts Unbounded and JetBrains Mono are self-hosted through next/font with licenses in public. Lenis loads only on fine-pointer desktops with motion enabled. Test the first visit in a new browser session, then reload to skip the curtain. Use Replay Intro in the footer for another viewing.
 
 - The public Secretariat form is at `/secretariat-apply`. No account is needed. Each email can apply once. The status starts at pending. The five stages end with a 1.5 second hold. After submission, save the candidate pass before leaving. The pass omits email, phone, gender and birth date.
 - Use `/dashboard/admin?tab=secretariat` to review applications. Search by application code or filter by either department preference, review status, state, strongest area, time commitment and travel. Open an applicant to read the answers. Export CSV includes all applications independent of those filters. Accepting an application never grants a staff role.
-- For a new Supabase project, run the baseline setup above and then [the Secretariat migration](supabase/migrations/create_secretariat_applications.sql) followed by [the waitlist migration](supabase/migrations/create_waitlist.sql) and [the dossier migration](supabase/migrations/upgrade_secretariat_applications.sql). No new environment variables are required.
+- For a new Supabase project, run the baseline setup above and then [the Secretariat migration](supabase/migrations/create_secretariat_applications.sql) followed by [the waitlist migration](supabase/migrations/create_waitlist.sql) and [the dossier migration](supabase/migrations/upgrade_secretariat_applications.sql). Then apply [security and email delivery](supabase/migrations/security_hardening_and_emails.sql) and complete the server settings below.
 - Delegate intake is paused in the portal and Postgres. See [the season controls](TNTS-launch.md#season-controls) before reopening. Existing accounts still work. The eight historical committees in `src/data/committees.ts` are independent of the next edition's settings.
+
+## Chapter II email operations
+
+- Use Node 24 server routes. Keep `GMAIL_USER` set to the official TNTS Gmail account. Store its app password in `GMAIL_APP_PASSWORD`. Add the approved private chat.whatsapp.com invite as `SECRETARIAT_WHATSAPP_URL` before sending acceptance messages. Redeploy after changing Vercel settings.
+- Generate two independent 48-byte random values encoded as hex for `TNTS_MAIL_KEY` and `EMAIL_UNSUBSCRIBE_SECRET`. Keep both server-only. The former authenticates only form intake and the mail dispatcher. The latter signs unsubscribe links. Rotating the latter invalidates existing links. Neither replaces the admin session. No service-role key is required.
+- On a fresh installation, compute the SHA-256 hex digest of the UTF-8 key string on a trusted host. In SQL Editor run the statement below with the digest. Never paste the key itself into SQL. Without this row, intake stays closed. Verify that the private schema is excluded from the Data API.
+
+```sql
+insert into tnts_private.mail_config(digest,enforce_gateway)
+values(decode('<SHA256_HEX>','hex'),true)
+on conflict(singleton) do update set digest=excluded.digest,enforce_gateway=true;
+```
+
+- Sign in as admin at `/admin?tab=announcements`. Test messages go to the official mailbox. Confirm the audience before sending. Keep the page open for batches of five. Pause or close it to stop after the current batch. Resume the same announcement to process only queued recipients. Identical content is deduplicated. The app reserves at most 350 broadcasts, 380 public confirmations and 450 total attempts in a rolling 24 hours. Gmail may also count other traffic on the account.
+- The dashboard reports Gmail acceptance, not inbox placement. An unconfirmed SMTP response stays unresolved to avoid duplicate delivery. Check Sent before manually following up. A missing setting, a limit or a failed send never deletes a submission. After fixing configuration, reopen the applicant and confirm the decision to send a previously unsent result. Acceptance never changes the applicant's portal role.
+- Waitlist CSV includes unsubscribe dates for auditing. Use the sender to automatically exclude unsubscribes. Preserve suppression records. Keep applicant exports private.
 
 ## Deployment checks
 

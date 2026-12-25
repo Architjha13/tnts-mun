@@ -19,7 +19,6 @@ import {
   type Field,
 } from "@/lib/applications";
 import { placeholders } from "@/lib/model";
-import { applyToSecretariat } from "./action";
 import { CandidatePass } from "./pass";
 import { RegionPicker } from "./regions";
 import { Seal } from "./seal";
@@ -65,6 +64,7 @@ export function ApplicationForm() {
   const [busy, lock] = useState(false),
     [error, fail] = useState(""),
     [code, sealed] = useState("");
+  const website = useRef<HTMLInputElement>(null);
   const sending = useRef(false);
   const head = useRef<HTMLHeadingElement>(null);
   const preview = useRef<HTMLDialogElement>(null);
@@ -131,7 +131,10 @@ export function ApplicationForm() {
     lock(true);
     fail("");
     try {
-      const response = await applyToSecretariat(final);
+      const response = await fetch("/api/secretariat/apply", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: final, website: website.current?.value ?? "" }),
+      }).then(r => r.json());
       if (response.code) {
         sealed(response.code);
         requestAnimationFrame(() => {
@@ -326,6 +329,7 @@ export function ApplicationForm() {
             }
           }}
         >
+          <input ref={website} name="website" type="text" tabIndex={-1} aria-hidden="true" autoComplete="off" className="intakeTrap" />
           <motion.div
             key={step}
             className="dChapter"

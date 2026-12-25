@@ -14,7 +14,6 @@ import {
 } from "@/lib/applications";
 import { Export } from "./form";
 import { Review } from "./review";
-import { configured } from "@/src/lib/mailer";
 import { timeInDelhi } from "@/lib/model";
 
 const filtersList = {
@@ -236,7 +235,7 @@ export async function Applicants({
           <Review id={r.id} version={r.updated_at} current={r.status}
             primary={r.primary_department!} secondary={r.secondary_department!}
             assigned={r.accepted_department} accepted={r.accepted_delivery}
-            rejected={r.rejected_delivery} canAccept={configured("accepted")} />
+            rejected={r.rejected_delivery} />
         </DossierDrawer>
       ))}
       <div className="row">

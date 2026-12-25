@@ -5,7 +5,7 @@ import { statuses } from "@/lib/applications";
 
 type Props = {
   id:string; version:string; current:string; primary:string; secondary:string;
-  accepted:string|null; rejected:string|null; assigned:string|null; canAccept:boolean;
+  accepted:string|null; rejected:string|null; assigned:string|null;
 };
 const messages: Record<string,string> = {
   conflict:"This dossier changed or a result is in progress. Check the latest status.",
@@ -13,7 +13,7 @@ const messages: Record<string,string> = {
   saved:"Status saved without email.", sent:"Status saved. Gmail accepted the email.",
   failed:"Status saved. Email failed. Check Gmail settings before retrying.",
   uncertain:"Status saved. Delivery unconfirmed. Check Gmail Sent before taking further action.",
-  configuration:"Status saved. Email held because Gmail or the onboarding invite is missing. Submit again once configured.",
+  configuration:"Status saved. Email held because Gmail is not configured. Submit again once configured.",
   limited:"Status saved. Daily send limit reached. Retry tomorrow.",
 };
 export function Review(p:Props) {
@@ -41,7 +41,7 @@ export function Review(p:Props) {
   }
   function confirm() {
     if(!result) return void save();
-    setSend(!blocked && (status!=="accepted" || p.canAccept));
+    setSend(!blocked);
     dialog.current?.showModal();
   }
   return <div className="stack">
@@ -57,15 +57,14 @@ export function Review(p:Props) {
       </select>
     </label>}
     <button type="button" className="btn small" disabled={busy} onClick={confirm}>Update status</button>
-    <div role="status">{note}</div>
+    <div role={note.startsWith("Acceptance email blocked") ? "alert" : "status"}>{note}</div>
     <dialog ref={dialog} className="mailConfirm" aria-label="Confirm status" data-lenis-prevent=""
       onCancel={e=>{if(busy)e.preventDefault();}}>
       <div className="stack">
         <h3>Update status to {status.toUpperCase()}{send?" and send result email":""}?</h3>
         {status==="accepted" && <p>{dept}</p>}
         {blocked && <p className="notice">{previous==="sent"?"An email for this status was already sent.":"Delivery is unresolved. Check Gmail Sent."} Duplicate email disabled.</p>}
-        {status==="accepted" && !p.canAccept && <p className="notice">The private WhatsApp invite or Gmail settings are missing. Save the status now, then return here to send once configured.</p>}
-        <label className="mailToggle"><input type="checkbox" checked={send} disabled={blocked || busy || (status==="accepted" && !p.canAccept)}
+        <label className="mailToggle"><input type="checkbox" checked={send} disabled={blocked || busy}
           onChange={e=>setSend(e.target.checked)}/> Send result email</label>
         <div className="row"><button className="btn small" disabled={busy} onClick={save}>
           {busy?"Saving...":send?"Confirm and send":"Save status only"}</button>

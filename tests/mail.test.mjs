@@ -100,7 +100,7 @@ test("CSV resists invisible formula prefixes",()=>{
 
 import { signedId, verifyId, letter } from "../src/lib/letters.ts";
 test("Every email escapes user input, includes plain text and isolates private links",()=>{
-  const secret="x".repeat(32), invite="https://chat.whatsapp.com/Example";
+  const secret="x".repeat(32), invite="https://chat.whatsapp.com/FictionalInviteOnly1234";
   const id=randomUUID(), token=signedId(id,secret);
   assert.equal(verifyId(token,secret),id);
   assert.equal(verifyId(token+"x",secret),null);
@@ -111,6 +111,8 @@ test("Every email escapes user input, includes plain text and isolates private l
     assert(m.html.includes("&lt;img&gt;"));
     assert(m.text.includes("Pat"));
     assert.equal(m.html.includes(invite),kind==="accepted");
+    assert.equal(m.text.includes(invite),kind==="accepted");
+    assert.equal(m.html.includes("Join the Secretariat on WhatsApp"),kind==="accepted");
     assert.equal(m.html.includes(token),kind==="welcome"||kind==="broadcast");
   }
 });
@@ -127,4 +129,21 @@ test("Nodemailer produces multipart MIME and one-click headers without a network
   assert.match(raw,/text\/plain/);
   assert.match(raw,/text\/html/);
   assert.match(raw,/List-Unsubscribe-Post: List-Unsubscribe=One-Click/i);
+});
+
+test("Only acceptance mail supports private invites, including escaped query parameters",()=>{
+  const example="https://chat.whatsapp.com/FictionalInviteOnly1234?source=example&mode=test";
+  const job={id:randomUUID(),name:"Example",department:"Operations"};
+  for(const bad of ["","http://chat.whatsapp.com/no","https://chat.whatsapp.com.invalid/example",example+'"']) {
+    assert.throws(()=>letter("accepted",job,"",bad),/Invite unavailable/);
+  }
+  for(const kind of ["broadcast","test"]) {
+    assert.throws(()=>letter(kind,{...job,subject:"News",body:example},"s".repeat(48),""),/Group invites/);
+  }
+  const mail=letter("accepted",job,"",example);
+  assert(mail.text.includes(example));
+  assert(mail.html.includes(example.replace("&","&amp;")));
+  const route=readFileSync("app/api/admin/secretariat/status/route.ts","utf8");
+  assert.match(route,/adminPost\(schema,[\s\S]*status === "accepted" && input.send[\s\S]*process\.env\.SECRETARIAT_WHATSAPP_URL/);
+  assert(!readFileSync("src/lib/mailer.ts","utf8").includes("SECRETARIAT_WHATSAPP_URL"));
 });

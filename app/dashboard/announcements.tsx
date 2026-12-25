@@ -80,7 +80,7 @@ export function Announcements({audience,campaigns}:{audience:number;campaigns:Ca
         <button className="btn small line" disabled={!valid||!!busy} onClick={()=>run(true)}>Send Test to Myself</button>
         <button className="btn small" disabled={!valid||!!busy||!audience} onClick={()=>ask(null)}>Send to Waitlist</button>
       </div>
-      <small>Tests go only to the official TNTS Gmail inbox.</small>
+      <small>Tests go only to the official TNTS Gmail inbox. WhatsApp group invites are blocked in announcements.</small>
     </div>
     <p role="status">{note}</p>
     {busy==="send" && <button className="textLink" onClick={()=>{pause.current=true;show("Pausing after this batch...");}}>Pause after this batch</button>}

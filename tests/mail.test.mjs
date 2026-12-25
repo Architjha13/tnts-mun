@@ -68,7 +68,7 @@ test("Gateway, profile lock, admin decisions, broadcast claims, suppression and 
   why_join: "I enjoy organising conferences.",
 };
   const clean=application.parse(input);
-  const entry=(await db.query("insert into secretariat_applications("+Object.keys(clean).join(",")+") values("+Object.keys(clean).map((_,i)=>"$"+(i+1)).join(",")+")",[...Object.values(clean)])).rows;
+  await db.query("insert into secretariat_applications("+Object.keys(clean).join(",")+") values("+Object.keys(clean).map((_,i)=>"$"+(i+1)).join(",")+")",Object.values(clean));
   const a=(await db.query("select * from secretariat_applications")).rows[0];
   const accept={id:a.id,kind:"accepted",department:clean.primary_department,send:true,version:a.updated_at,ready:true};
   const version=async()=>(await db.query("select updated_at::text as v from secretariat_applications")).rows[0].v;
@@ -113,4 +113,18 @@ test("Every email escapes user input, includes plain text and isolates private l
     assert.equal(m.html.includes(invite),kind==="accepted");
     assert.equal(m.html.includes(token),kind==="welcome"||kind==="broadcast");
   }
+});
+
+import { createTransport } from "nodemailer";
+test("Nodemailer produces multipart MIME and one-click headers without a network connection",async()=>{
+  const mail=createTransport({streamTransport:true,buffer:true});
+  const info=await mail.sendMail({
+    from:"test@example.invalid",to:{name:"",address:"person@example.invalid"},
+    ...letter("welcome",{id:randomUUID(),name:"Test Student"},"s".repeat(48),"")
+  });
+  const raw=info.message.toString();
+  assert.match(raw,/multipart\/alternative/);
+  assert.match(raw,/text\/plain/);
+  assert.match(raw,/text\/html/);
+  assert.match(raw,/List-Unsubscribe-Post: List-Unsubscribe=One-Click/i);
 });

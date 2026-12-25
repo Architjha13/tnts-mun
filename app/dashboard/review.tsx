@@ -41,7 +41,7 @@ export function Review(p:Props) {
   }
   function confirm() {
     if(!result) return void save();
-    setSend(!blocked);
+    setSend(!blocked && (status!=="accepted" || p.canAccept));
     dialog.current?.showModal();
   }
   return <div className="stack">
@@ -64,8 +64,8 @@ export function Review(p:Props) {
         <h3>Update status to {status.toUpperCase()}{send?" and send result email":""}?</h3>
         {status==="accepted" && <p>{dept}</p>}
         {blocked && <p className="notice">{previous==="sent"?"An email for this status was already sent.":"Delivery is unresolved. Check Gmail Sent."} Duplicate email disabled.</p>}
-        {status==="accepted" && !p.canAccept && <p className="notice">The private WhatsApp invite or Gmail settings are missing. Only the status can be saved. Return here to send once configured.</p>}
-        <label className="mailToggle"><input type="checkbox" checked={send} disabled={blocked || busy}
+        {status==="accepted" && !p.canAccept && <p className="notice">The private WhatsApp invite or Gmail settings are missing. Save the status now, then return here to send once configured.</p>}
+        <label className="mailToggle"><input type="checkbox" checked={send} disabled={blocked || busy || (status==="accepted" && !p.canAccept)}
           onChange={e=>setSend(e.target.checked)}/> Send result email</label>
         <div className="row"><button className="btn small" disabled={busy} onClick={save}>
           {busy?"Saving...":send?"Confirm and send":"Save status only"}</button>

@@ -12,7 +12,7 @@ try {
  for(const [path,status] of [["/admin",307],["/api/export",403],["/api/admin/announcements",403],["/api/admin/secretariat/status",403],["/api/waitlist",400],["/api/secretariat/apply",400],["/api/waitlist/unsubscribe?token=invalid",400]]) {
     const post=path.includes("/api/admin/")||path.endsWith("apply")||path.endsWith("waitlist");
     const r=await fetch(base+path,{redirect:"manual",...(post?{headers:{"Content-Type":"application/json"},method:"POST",body:"{}"}:{})});
-    console.log("SMOKE",path,r.status);assert.equal(r.status,status);
+    console.log("SMOKE",path,r.status);assert.equal(r.status,status); if(path==="/admin") assert(r.headers.get("location").endsWith("/login"));
  }
  for(const path of fs.readdirSync(".next/static",{recursive:true}).filter(s=>s.endsWith(".js"))) {
    const code=fs.readFileSync(".next/static/"+path,"utf8");

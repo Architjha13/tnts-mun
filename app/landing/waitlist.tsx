@@ -134,14 +134,14 @@ export function Waitlist() {
     <section id="waitlist" aria-labelledby="dropTitle" tabIndex={-1}>
       <div className="wrap waitWrap">
         <div data-reveal="" className="dropIntro">
-          <div className="micro">[ FIRST-DROP WAITLIST ]</div>
+          <div className="micro">[ CHAPTER II // FIRST-DROP WAITLIST ]</div>
           <h2 id="dropTitle">
             Don't Miss <em>the Drop.</em>
           </h2>
           <p>
-            Public delegate registrations haven't opened yet. Lock in your spot
-            on the priority list for first-wave committee allotments and launch
-            alerts.
+            Get Chapter II committee announcements, competition formats and
+            registration dates by email. Delegate registration opens later.
+            Joining the waitlist does not reserve a seat.
           </p>
         </div>
         <WaitForm />

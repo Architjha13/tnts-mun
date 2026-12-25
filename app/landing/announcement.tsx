@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 
 const message =
-  "TNTS MUN REGISTRATIONS FOR THIS SEASON AREN'T OPEN YET \u2014 SIT TIGHT WHILE WE PREPARE THE NEXT CHAPTER FOR YOU.";
+  "CHAPTER II // SECRETARIAT APPLICATIONS AND FIRST-DROP WAITLIST OPEN. DELEGATE REGISTRATION COMING SOON.";
 export function Announcement() {
   const [stopped, set] = useState(false);
   return (

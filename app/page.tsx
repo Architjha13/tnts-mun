@@ -25,7 +25,7 @@ export default function Home() {
           </span>
           <div className="intro">
             <div className="kicker">
-              [ CHAPTER II // DELHI ] <i /> Model United Nations
+              [ CHAPTER II // DELHI ] <i /> Multi-format youth summit
             </div>
             <h1 id="summit-title">
               <span>
@@ -54,6 +54,10 @@ export default function Home() {
                 )}
               </div>
             )}
+            <p className="chapterLead">
+              MUN, Debates, Moot Court and Youth Parliament. Apply to the
+              Secretariat or <a href="/#waitlist">join the Chapter II waitlist</a>.
+            </p>
             <div className="row">
               <MagneticButton>
                 <a className="btn register" href="/secretariat-apply">

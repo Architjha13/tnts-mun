@@ -54,6 +54,10 @@ export const weekend = [
 ] as const;
 export const questions = [
   [
+    "Are the eight committees and Secretariat posters for Chapter II?",
+    "The eight agendas and all 19 posters are from Chapter I, our 2026 MUN. Chapter II will include Model UN, British Parliamentary Debate, Moot Court, Youth Parliament and Organic Debate. Secretariat applications and the First-Drop Waitlist are open. Join the waitlist for the new committees and registration dates.",
+  ],
+  [
     "Is the Executive Board (EB) biased or influenced by school/personal connections?",
     "No. Period. Every Executive Board member is bound by strict academic integrity and anti-bias protocols. Marks depend solely on research depth, diplomatic conduct, policy logic, lobbying substance and adherence to the Rules of Procedure. Personal familiarity, institutional affiliation and off-committee politics carry zero weight. The Secretariat takes strict action on every verified conflict of interest.",
   ],
@@ -67,7 +71,7 @@ export const questions = [
   ],
   [
     "How do committee and portfolio allotments work?",
-    "Our central allotment system considers your preferences, stated experience and committee balance. Waitlist members and early applicants receive priority review once applications open.",
+    "Our central allotment system considers your preferences, stated experience and committee balance. Chapter II allotment details will follow when delegate registration opens.",
   ],
   [
     "Can schools or colleges register as an official delegation?",
@@ -79,6 +83,6 @@ export const questions = [
   ],
   [
     "How can I join the TNTS Secretariat or Organizing Committee?",
-    "Secretariat applications are open right now. We look for reliability, sharp execution and ownership. Show us what you delivered and how you took responsibility for it.",
+    "Chapter II Secretariat applications are open. We look for reliability, sharp execution and ownership. Show us what you delivered and how you took responsibility for it.",
   ],
 ] as const;

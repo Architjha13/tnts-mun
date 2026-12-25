@@ -284,7 +284,7 @@ export function Darkroom() {
               </div>
               {!desk && (
                 <a className="joinTeam" href="/secretariat-apply">
-                  Ready to write Chapter II?{" "}
+                  Chapter II applications are open.{" "}
                   <strong>Join the Secretariat →</strong>
                 </a>
               )}
@@ -323,7 +323,7 @@ export function Darkroom() {
           />
           {desk && (
             <a className="joinTeam" href="/secretariat-apply">
-              Ready to write Chapter II? <strong>Join the Secretariat →</strong>
+              Chapter II applications are open. <strong>Join the Secretariat →</strong>
             </a>
           )}
         </div>

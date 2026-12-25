@@ -8,7 +8,7 @@ export function Legacy() {
         <div className="legacyLead" data-reveal="">
           <div>
             <div className="kicker">
-              Our last edition <i /> TNTS MUN 2026
+              Chapter I Archive <i /> TNTS MUN 2026
             </div>
             <h2 id="chapter">
               The first <em>chapter</em>

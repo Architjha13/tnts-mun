@@ -24,12 +24,13 @@ try {
  browser=await chromium.launch({args:chrome.args,executablePath:await chrome.executablePath(),headless:true});
  
    const page=await browser.newPage();
+ const errs=[];
+ page.on("pageerror",e=>{errs.push(e.name);console.log("browser error", e.message.slice(0,700),e.stack?.slice(0,750));});
  for(const width of [390,320,1440]){
    await page.setViewportSize({width,height:900});
    await page.emulateMedia({reducedMotion:width===1440?"no-preference":"reduce"});
    page.setDefaultTimeout(25000);
-   const errs=[];
-   page.on("pageerror",e=>errs.push(e.name));
+
    await page.goto(base,{waitUntil:"domcontentloaded"});
    console.log("SMOKE loaded DOM",width); await page.waitForTimeout(1250);
    if(width===1440 && await page.locator(".skipIntro").isVisible()) await page.locator(".skipIntro").click();
@@ -48,8 +49,8 @@ try {
    }
    await page.goto(base+"/secretariat-apply",{waitUntil:"domcontentloaded"});
    assert.equal(await page.locator("input.intakeTrap").count(),1);
-   assert.equal(errs.length,0);
+
    await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});
  }
- console.log("SMOKE browser checks passed");
+ assert.equal(errs.length,0); console.log("SMOKE browser checks passed");
 } finally {await browser?.close();server.kill();}

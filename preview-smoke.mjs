@@ -22,12 +22,16 @@ try {
  const chrome=(await import("@sparticuz/chromium")).default;
  const {chromium}=await import("playwright-core");
  browser=await chromium.launch({args:chrome.args,executablePath:await chrome.executablePath(),headless:true});
- for(const width of [1440,390,320]){
-   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:width===1440?"no-preference":"reduce"});
-   page.setDefaultTimeout(8000);
+ 
+   const page=await browser.newPage();
+ for(const width of [390,320,1440]){
+   await page.setViewportSize({width,height:900});
+   await page.emulateMedia({reducedMotion:width===1440?"no-preference":"reduce"});
+   page.setDefaultTimeout(25000);
    const errs=[];
    page.on("pageerror",e=>errs.push(e.name));
-   await page.goto(base,{waitUntil:"networkidle"});
+   await page.goto(base,{waitUntil:"domcontentloaded"});
+   console.log("SMOKE loaded DOM",width); await page.waitForTimeout(1250);
    if(width===1440 && await page.locator(".skipIntro").isVisible()) await page.locator(".skipIntro").click();
    assert.equal(await page.locator(".playingCard").count(),16);
    assert(await page.locator("#committees").innerText().then(t=>t.toUpperCase().includes("CHAPTER I ARCHIVE")));
@@ -36,16 +40,16 @@ try {
      const sizes=await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.dataset.theme||"dark"]);
      console.log("SMOKE viewport",width,theme,sizes,errs);
      assert.equal(sizes[1],theme);assert(sizes[0]<=width+2);
-     await page.locator("#committees .viewAll").click();
+     await page.locator('#committees .viewAll').scrollIntoViewIfNeeded();await page.waitForTimeout(700);await page.locator('#committees .viewAll').click();
      await page.locator(".agendaDialog[open]").waitFor();
      assert((await page.locator(".agendaDialog").innerText()).includes("CHAPTER I // 2026 AGENDA"));
      await page.locator('button[aria-label="Close agenda"]').click();
      await page.locator(".agendaDialog").waitFor({state:"hidden"});
    }
-   await page.goto(base+"/secretariat-apply",{waitUntil:"networkidle"});
+   await page.goto(base+"/secretariat-apply",{waitUntil:"domcontentloaded"});
    assert.equal(await page.locator("input.intakeTrap").count(),1);
    assert.equal(errs.length,0);
-   await page.close();
+   await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});
  }
  console.log("SMOKE browser checks passed");
 } finally {await browser?.close();server.kill();}

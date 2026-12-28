@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "find node_modules/next/dist/docs/01-app -name '*authentication*' -o -name '*route-handlers*' | while read doc; do echo \"$doc\"; grep -A 14 -E '^##+ (Route Handlers|Supported HTTP Methods|Dynamic Route Segments|Authorization|Creating a Data Access Layer)' \"$doc\" | head -70; done; next build --webpack",
+    "build": "find node_modules/next/dist/docs -type f | grep -E '(authentication|route-handlers|/route\\.md|/redirect\\.md)' | head -8 | while read doc; do echo \"$doc\"; head -20 \"$doc\"; grep -A 12 -E '^##+ (Route Handlers|Supported HTTP Methods|Authorization|Creating a Data Access Layer)' \"$doc\" | head -45; done; next build --webpack",
     "start": "next start",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "tsc --noEmit"

@@ -13,7 +13,7 @@ export default async function Login({
         notice === "expired"
           ? "This link has expired or was opened in another browser. Try logging in or request a new link."
           : notice === "changed"
-            ? "Your password was saved. Log in with your new password."
+            ? "Password updated. Sign in with your new password."
             : undefined
       }
     />

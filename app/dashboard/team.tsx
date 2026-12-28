@@ -1,4 +1,5 @@
 "use client";
+import { AdminRecovery } from "./recovery";
 import { useRef,useState } from "react";
 import { departments } from "@/lib/applications";
 import { type Member,priorities } from "@/lib/hq";
@@ -43,6 +44,7 @@ export function Roster({members}:{members:Member[]}){
       <button disabled={busy} className="textLink" onClick={()=>{
         if(window.confirm("Revoke HQ access for "+m.full_name+"?")) void post("roster",{action:"revoke",id:m.id,version:m.updated_at});
       }}>Revoke Access</button>
+      <AdminRecovery address={m.email}/>
     </div>)}
   </section>;
 }

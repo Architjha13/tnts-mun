@@ -1,4 +1,5 @@
 import { settings, catalog } from "@/lib/launch";
+import { AdminRecovery } from "../recovery";
 import { DispatchDesk } from "../dispatch";
 import { Launch, Manager } from "../launch";
 import { DelegateAdmin } from "../delegates";
@@ -71,6 +72,7 @@ const tabs = {
   admin: [
     ["launch", "Launch Control"],
     ["hq", "HQ & Tasks"],
+    ["recovery", "Account Recovery"],
     ["formats", "Committees & Formats"],
     ["delegates", "Delegates"],
     ["overview", "Legacy registrations"],
@@ -140,6 +142,7 @@ export default async function Dashboard({ params, searchParams }: PageProps) {
     if (tab === "guides") return <Guides list={list} />;
     if (tab === "schedule") return <Schedule slots={await slots()} />;
     if (role === "admin") {
+      if (tab === "recovery") return <AdminRecovery/>;
       if (tab === "hq") return <DispatchDesk db={db}/>;
       if (tab === "launch") return <Launch flags={await settings()}/>;
       if (tab === "formats") return <Manager items={await catalog(db,true)}/>;

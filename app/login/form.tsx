@@ -43,7 +43,7 @@ export function Logout() {
 export const modes = {
   login: "Sign In",
   signup: "Create Account",
-  forgot: "Send reset link",
+  forgot: "Get a reset code",
   reset: "Save password",
 };
 export type Mode = keyof typeof modes;
@@ -132,25 +132,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
     fail("");
     try {
       const auth = client().auth;
-      if (forgot) {
-        const { error } = await auth.resetPasswordForEmail(email, {
-          redirectTo: emailRedirect(true),
-        });
-        if (error && error.status === 429) throw error;
-        if (
-          error &&
-          (!error.status ||
-            error.status >= 500 ||
-            error.code === "email_address_not_authorized")
-        )
-          return fail(
-            "Email delivery is unavailable. Contact the summit team.",
-          );
-        success(
-          "If your account exists, look for a reset link. Open it in this browser.",
-        );
-        return;
-      }
+      if (forgot) return window.location.replace("/forgot-password");
       if (reset) {
         const { error } = await auth.updateUser({ password: pass });
         if (error) throw error;

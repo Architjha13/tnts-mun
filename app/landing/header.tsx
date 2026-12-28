@@ -75,7 +75,7 @@ function AccountControls({ role, close }: { role?: Role; close: () => void }) {
     </div>
   );
 }
-export function SiteHeader({ role, delegatesOpen, team }: { role?: Role; delegatesOpen:boolean; team:boolean }) {
+export function SiteHeader({ role, delegatesOpen, team, hq }: { hq:boolean; role?: Role; delegatesOpen:boolean; team:boolean }) {
   const path = usePathname();
   const [open, set] = useState(false),
     [active, mark] = useState("");
@@ -115,7 +115,7 @@ export function SiteHeader({ role, delegatesOpen, team }: { role?: Role; delegat
   }, [open, path]);
   const links = [
     ["/", "Home"],
-    ...(role==="secretariat"||role==="admin"?[["/hq","[ HQ ]"]]:[]),
+    ...(hq?[["/hq","[ HQ ]"]]:[]),
     ["/#past-conferences", "Past conferences"],
     ["/#secretariat", "Chapter I Team"],
     ["/#community", "Community"],
@@ -128,6 +128,7 @@ export function SiteHeader({ role, delegatesOpen, team }: { role?: Role; delegat
         <Wordmark />
         <nav
           id="main-links"
+          data-hq={hq||undefined}
           aria-label="Summit"
           className={open ? "expanded" : ""}
         >
@@ -138,7 +139,7 @@ export function SiteHeader({ role, delegatesOpen, team }: { role?: Role; delegat
             <a
               key={url}
               href={url}
-              aria-current={active === url ? "page" : undefined}
+              aria-current={(path==="/hq"?url==="/hq":active===url) ? "page" : undefined}
               onClick={() => set(false)}
             >
               {label}

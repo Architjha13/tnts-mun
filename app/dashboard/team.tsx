@@ -68,14 +68,14 @@ export function Dispatcher({members}:{members:Member[]}){
       <label>{solo?"Member":"Department"}<select name="target" required>
         {!task&&<option value="ALL">All departments</option>}
         {solo?members.map(m=><option value={m.id} key={m.id}>{m.full_name} / {m.department} / {m.email}</option>):
-          teams.map(d=><option key={d}>{d}</option>)}
+          (task?teams:Array.from(new Set([...departments,...teams]))).map(d=><option key={d}>{d}</option>)}
       </select></label>
       {mode==="department"&&<small>One shared task and submission for the whole department.</small>}
       <label>Title<input name="title" minLength={2} maxLength={140} required/></label>
       <label>{task?"Description":"Message"}<textarea rows={3} name="body" required minLength={2} maxLength={4000}/></label>
       {task?<><div className="seasonGrid">
         <label>Priority<select name="priority" defaultValue="normal">{priorities.map(p=><option key={p}>{p}</option>)}</select></label>
-        <label>Due date and time (IST)<input type="datetime-local" name="due"/></label>
+        <label>Due date and time (IST)<input type="datetime-local" name="due" max="9999-12-31T23:59"/></label>
       </div>
       <label className="mailToggle"><input type="checkbox" name="notify" defaultChecked/> Send Email Notification</label></>:
         <label className="mailToggle"><input type="checkbox" name="pinned"/> Pin to top</label>}

@@ -394,3 +394,8 @@ html:has(.bulletin) {
     transform: translateX(100%);
   }
 }
+
+@media(min-width:971px) and (max-width:1380px){
+  #main-links[data-hq]{gap:clamp(10px,1.15vw,18px);font-size:.8rem}
+}
+#main-links a[href="/hq"]{font-family:var(--jetbrains),monospace;color:var(--accent);white-space:nowrap}

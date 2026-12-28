@@ -1,3 +1,4 @@
+import { application, departments } from "../lib/applications.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
@@ -34,8 +35,45 @@ test("Verified roster binding, department isolation, task permissions, cooldown 
     insert into secretariat_tasks(title,description,department,assignee_roster_id)
       select full_name,'Test task',department,id from secretariat_roster;
     insert into secretariat_tasks(title,description,department) values('Shared','Team task','Media'),('Ops','Other','Ops');`);
+  const input = {
+  full_name: "Test Applicant",
+  email: " User@Example.invalid ",
+  phone: "9000000000",
+  dob: "02/29/2008",
+  gender: "Prefer not to say",
+  city: "New Delhi",
+  state: "Delhi (NCT)",
+  strongest_area: "Operations",
+  commitment_level: "Balanced",
+  willing_to_travel: "",
+  was_referred: "No",
+  referred_by: "",
+  declaration_accepted: true,
+  standards_agreed: true,
+  institution: "Test College",
+  grade_year: "Year 1",
+  primary_department: departments[2],
+  secondary_department: departments[5],
+  department_strengths: "First event",
+  portfolio_url: "",
+  why_join: "I enjoy organising conferences.",
+};
+  const clean=application.parse(input);
+  await db.query("insert into secretariat_applications("+Object.keys(clean).join(",")+") values("+Object.keys(clean).map((_,i)=>"$"+(i+1)).join(",")+")",Object.values(clean));
+
+  const competition=randomUUID();
+  await run(`insert into waitlist(id,full_name,email) values ('${randomUUID()}','Test Student','test@example.invalid');
+    insert into chapter2_competitions(id,name,short_code,format,slug,status) values('${competition}','Test Event','TE','mun','test-event','published');
+    insert into delegate_registrations(registration_code,full_name,email,phone_whatsapp,institution,city_state,format,primary_competition_id,experience_summary)
+     values('TNTS-DEL-0123456789ABCD','Test Delegate','fixture@example.invalid','919000000001','Test school','Delhi','mun','${competition}','First time')`);
+  const campaign={campaign:randomUUID(),subject:"Test",body:"Test release",expected:1};
+  await db.query("select mail_dispatch('fixture','create',$1)",[JSON.stringify(campaign)]);
+  const privateTables=['secretariat_applications','delegate_registrations','waitlist','waitlist_broadcasts','waitlist_broadcast_logs'];
+  for(const table of privateTables)assert.equal((await rows("select * from "+table)).length,1,table);
   const task=(await one("select id from secretariat_tasks where title='Lead Person'")).id;
   const claim=kind=>one(`select hq_claim('fixture','${task}','${kind}') as job`);
+  const shared=await one("select id from secretariat_tasks where title='Shared'");
+  assert.equal((await one(`select hq_claim('fixture','${shared.id}','assignment') as job`)).job.recipients.length,2);
   assert.equal((await claim("assignment")).job.recipients.length,1);
   assert.equal((await claim("reminder")).job.state,"cooldown");
   assert.equal((await one(`select role from profiles where id='${admin}'`)).role,"admin");
@@ -52,7 +90,9 @@ test("Verified roster binding, department isolation, task permissions, cooldown 
   assert.deepEqual((await rows("select title from secretariat_tasks order by title")).map(r=>r.title),["Lead Person","Shared"]);
   await assert.rejects(run("update profiles set role='admin'"));
   await assert.rejects(claim("reminder"));
-  for(const table of ['secretariat_applications','delegate_registrations','waitlist','waitlist_broadcasts','waitlist_broadcast_logs']){
+  for(const rpc of ['export_waitlist','export_secretariat_applications','export_signups','mail_overview'])
+    await assert.rejects(rows("select "+rpc+"()"));
+  for(const table of privateTables){
     assert.equal((await rows("select * from "+table)).length,0);
     assert.equal((await one(`select count(*)::int n from pg_policies where schemaname='public' and tablename='${table}' and cmd in ('ALL','SELECT') and qual not like '%is_admin%'`)).n,0);
   }

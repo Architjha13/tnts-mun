@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { account } from "@/lib/db";
+import { clearance } from "@/lib/desk";
 import { siteURL } from "@/lib/site";
 import { SiteHeader } from "./landing/header";
 import { Footer } from "./landing/community";
@@ -75,6 +76,7 @@ export default async function Layout({
 }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const [session,flags] = await Promise.all([account().catch(() => null),settings()]);
+  const hq=session?.profile.role==="admin" || (session?.profile.role==="secretariat" && !!(await clearance())?.member);
   const delegatesOpen=accepting(flags);
   const teamOpen=flags.secretariat_apps_open;
   return (
@@ -97,7 +99,7 @@ export default async function Layout({
           Skip to content
         </a>
         <Announcement open={delegatesOpen} team={teamOpen} live={flags.chapter2_edition_live}/>
-        <SiteHeader delegatesOpen={delegatesOpen} team={teamOpen} role={session?.profile.role} />
+        <SiteHeader hq={hq} delegatesOpen={delegatesOpen} team={teamOpen} role={session?.profile.role} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>

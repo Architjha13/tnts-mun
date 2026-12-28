@@ -34,6 +34,16 @@ For editing use `npm run dev`. The site uses the Supabase publishable key, RLS a
 - For a new Supabase project, run the baseline setup above and then [the Secretariat migration](supabase/migrations/create_secretariat_applications.sql) followed by [the waitlist migration](supabase/migrations/create_waitlist.sql) and [the dossier migration](supabase/migrations/upgrade_secretariat_applications.sql). Then apply [security and email delivery](supabase/migrations/security_hardening_and_emails.sql) followed by [Launch Control](supabase/migrations/chapter2_launch_control.sql) and complete the server settings below.
 - Use [Launch Control](TNTS-launch.md#season-controls) at `/admin` to prepare and release Chapter II. Keep the legacy registration policies in place. Chapter I committees in `src/data/committees.ts` are independent.
 
+## Secretariat HQ
+
+After Launch Control apply [the HQ migration](supabase/migrations/secretariat_hq_and_tasks.sql). Keep email confirmation enabled in Supabase Auth. HQ uses the confirmed Auth email and the active roster, never signup metadata. Existing admin and executive board roles remain separate.
+
+- Under **Secretariat Applications** select **Grant HQ Access** for an accepted applicant. Alternatively use **HQ & Tasks** to add a member manually. Granting access and sending a result email are separate decisions.
+- An existing confirmed account links on grant. A new account links on email verification or sign-in. The member uses `/hq`. Revocation blocks subsequent requests immediately and returns a linked Secretariat profile to delegate. Changing the account email deactivates the old link. Verify the new email before granting again.
+- Assign to one member for individual submissions. A department task has one shared submission and review status. Enter due times in India Standard Time. Only admins can complete tasks or return them for revision.
+- Gmail quota is shared with existing email flows. Task notifications and reminders have a one-hour cooldown per task from the last reserved attempt. The timestamp records an attempt, not inbox delivery. Access messages have a separate one-hour cooldown per roster entry.
+- Admin preview at `/hq` shows all tasks and notices read-only. Use `/admin?tab=hq` to manage them. The older dashboard training area stays separate.
+
 ## Chapter II email operations
 
 - Use Node 24 server routes. Keep `GMAIL_USER` set to the official TNTS Gmail account. Store its app password in `GMAIL_APP_PASSWORD`. Add the approved private chat.whatsapp.com invite as `SECRETARIAT_WHATSAPP_URL` before sending acceptance messages. Redeploy after changing Vercel settings.

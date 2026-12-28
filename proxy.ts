@@ -27,6 +27,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next({ request: { headers: h } });
   }
   let res = next();
+  let authenticated = false;
   if (
     ready &&
     request.cookies.getAll().some((c) => c.name.includes("-auth-token")) &&
@@ -49,7 +50,14 @@ export async function proxy(request: NextRequest) {
         },
       },
     });
-    await db.auth.getUser().catch(() => null);
+    const session = await db.auth.getUser().catch(() => null);
+    authenticated = !!session?.data.user && !session.error;
+  }
+  // Redirect before the page can start streaming. HQ still checks the role and active roster.
+  if (request.nextUrl.pathname === "/hq" && !authenticated) {
+    const redirect = NextResponse.redirect(new URL("/login?next=/hq", request.url), 307);
+    for (const cookie of res.cookies.getAll()) redirect.cookies.set(cookie);
+    res = redirect;
   }
   res.headers.set("Content-Security-Policy", policy);
   res.headers.set("Cache-Control", "private, no-store");

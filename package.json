@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "node smoke.mjs && next build --webpack",
+    "build": "npm run check && npm test && npm install --prefix /tmp/tnts-check --no-audit --ignore-scripts --no-fund eslint@9 typescript-eslint@8 typescript@5.9 && cp preview-lint.mjs /tmp/tnts-check/ && node /tmp/tnts-check/preview-lint.mjs '[\"app/landing/header.tsx\",\"app/dashboard/applicants.tsx\",\"app/dashboard/[role]/page.tsx\",\"app/layout.tsx\",\"app/register/form.tsx\",\"app/dashboard/launch.tsx\",\"app/launch-wall.tsx\",\"app/register/page.tsx\",\"src/lib/mailer.ts\",\"src/lib/letters.ts\",\"proxy.ts\",\"app/landing/listings.tsx\",\"app/dashboard/control.tsx\",\"app/dashboard/page.tsx\",\"app/login/form.tsx\",\"tests/hq.test.mjs\",\"lib/hq.ts\",\"app/api/admin/roster/route.ts\",\"app/api/admin/tasks/route.ts\",\"app/api/admin/notices/route.ts\",\"lib/desk.ts\",\"app/api/hq/tasks/route.ts\",\"app/hq/page.tsx\",\"app/hq/board.tsx\",\"app/dashboard/dispatch.tsx\",\"app/dashboard/team.tsx\"]' && next build --webpack",
     "start": "next start",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "tsc --noEmit"

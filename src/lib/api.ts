@@ -29,14 +29,14 @@ export async function json(req:Request) {
      !/^application\/json(?:;|$)/i.test(req.headers.get("content-type")||"")) return null;
   try {return JSON.parse((await readBody(req))||"null") as unknown;} catch {return null;}
 }
-export function adminPost<S extends z.ZodType>(schema:S,action:(db:DB,data:z.output<S>)=>Promise<Response>) {
+export function adminPost<S extends z.ZodType>(schema:S,action:(db:DB,data:z.output<S>,request:Request,adminId:string)=>Promise<Response>) {
   return async (req:Request)=>{
     try {
       const session=await account();
       if(session?.profile.role!=="admin") return fail("Admin access required.",403);
       const parsed=schema.safeParse(await json(req));
       if(!parsed.success) return fail("Check your request.");
-      return await action(session.db,parsed.data);
+      return await action(session.db,parsed.data,req,session.profile.id);
     } catch {return unavailable();}
   };
 }

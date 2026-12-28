@@ -1,0 +1,76 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+
+test("Verified roster binding, department isolation, task permissions, cooldown and revocation", async t => {
+  const db=new PGlite();
+  t.after(()=>db.close());
+  const run=q=>db.exec(q);
+  await run("create role anon; create role authenticated;create schema auth;create table auth.users(id uuid primary key,email_confirmed_at timestamptz,last_sign_in_at timestamptz,email text,raw_user_meta_data jsonb,created_at timestamptz default now()); create function auth.uid() returns uuid language sql as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;grant usage on schema auth to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;",);
+  for(const path of ["TNTS-setup","migrations/create_secretariat_applications","migrations/create_waitlist",
+    "migrations/upgrade_secretariat_applications","migrations/security_hardening_and_emails","migrations/security_hardening_and_emails"])
+    await run(readFileSync("supabase/"+path+".sql","utf8"));
+  await run(readFileSync("supabase/migrations/chapter2_launch_control.sql","utf8"));
+  const migration=readFileSync("supabase/migrations/secretariat_hq_and_tasks.sql","utf8");
+  await run(migration);
+  const [admin,user,other,peer,guest]=Array.from({length:5},()=>randomUUID());
+  const rows=async q=>(await db.query(q)).rows;
+  const one=async q=>(await rows(q))[0];
+  const login=id=>run(`reset role;set role authenticated;set request.jwt.claim.sub='${id}'`);
+  const add=(id,email,confirmed=true)=>run(`insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values
+    ('${id}','${email}@example.org',${confirmed?'now()':'null'},'{"full_name":"Test Staff"}')`);
+  await add(admin,"admin");await add(other,"other");await add(peer,"peer");await add(guest,"guest");
+  await run(`update profiles set role='admin' where id='${admin}';
+    insert into tnts_private.mail_config(digest) values(sha256(convert_to('fixture','UTF8')));
+    set role anon`);
+  for(const table of ['secretariat_roster','secretariat_tasks','hq_notices'])await assert.rejects(rows("select * from "+table));
+  await login(admin);
+  await run(`insert into secretariat_roster(email,full_name,department,designation) values
+    ('lead@example.org','Lead Person','Media','Head'),('other@example.org','Other Person','Ops','Head'),
+    ('peer@example.org','Peer Person','Media','Member'),('admin@example.org','Test Admin','Ops','Admin');
+    insert into hq_notices(title,body,department) values('All','News','ALL'),('Media','Updates','Media'),('Ops','News','Ops');
+    insert into secretariat_tasks(title,description,department,assignee_roster_id)
+      select full_name,'Test task',department,id from secretariat_roster;
+    insert into secretariat_tasks(title,description,department) values('Shared','Team task','Media'),('Ops','Other','Ops');`);
+  const task=(await one("select id from secretariat_tasks where title='Lead Person'")).id;
+  const claim=kind=>one(`select hq_claim('fixture','${task}','${kind}') as job`);
+  assert.equal((await claim("assignment")).job.recipients.length,1);
+  assert.equal((await claim("reminder")).job.state,"cooldown");
+  assert.equal((await one(`select role from profiles where id='${admin}'`)).role,"admin");
+  await run("reset role");await add(user,"Lead",false);
+  await login(user);
+  assert.equal((await one("select role from profiles")).role,"delegate");
+  for(const table of ['secretariat_roster','secretariat_tasks','hq_notices'])assert.equal((await rows("select * from "+table)).length,0);
+  await run(`reset role;update auth.users set email_confirmed_at=now() where id='${user}'`);
+  await run(migration);
+  await login(user);
+  assert.equal((await one("select role from profiles")).role,"secretariat");
+  assert.equal((await rows("select * from secretariat_roster")).length,1);
+  assert.equal((await rows("select * from hq_notices")).length,2);
+  assert.deepEqual((await rows("select title from secretariat_tasks order by title")).map(r=>r.title),["Lead Person","Shared"]);
+  await assert.rejects(run("update profiles set role='admin'"));
+  await assert.rejects(claim("reminder"));
+  for(const table of ['secretariat_applications','delegate_registrations','waitlist','waitlist_broadcasts','waitlist_broadcast_logs']){
+    assert.equal((await rows("select * from "+table)).length,0);
+    assert.equal((await one(`select count(*)::int n from pg_policies where schemaname='public' and tablename='${table}' and cmd in ('ALL','SELECT') and qual not like '%is_admin%'`)).n,0);
+  }
+  for(const q of ["update site_settings set delegate_apps_open=true","update secretariat_roster set designation='Boss'","delete from secretariat_tasks","update hq_notices set pinned=true"])
+    assert.equal((await rows(q+" returning id")).length,0);
+  const change=expr=>run(`update secretariat_tasks set ${expr} where id='${task}'`);
+  for(const expr of ["status='completed'","status='in_progress',priority='urgent'","status='in_progress',admin_feedback='ok'","status='in_progress',due_at=now()","status='in_review',deliverable_url='javascript:alert(1)'"]) await assert.rejects(change(expr));
+  await change("status='in_progress'");
+  await change("status='in_review',deliverable_url='https://example.org/file',member_note='Done'");
+  await login(admin);await change("status='in_progress',admin_feedback='Revise'");
+  await login(user);await change("status='in_review'");
+  await login(admin);await change("status='completed'");
+  await login(user);await change("status='in_progress'");
+  assert.equal((await one(`select status from secretariat_tasks where id='${task}'`)).status,"completed");
+  await login(admin);await run(`update secretariat_roster set active=false where user_id='${user}'`);
+  await login(user);assert.equal((await one("select role from profiles")).role,"delegate");
+  assert.equal((await rows("select * from secretariat_tasks")).length,0);
+  await run(`reset role;update auth.users set last_sign_in_at=now() where id='${user}';
+    update auth.users set email='changed@example.org' where id='${peer}'`);
+  assert.equal((await rows("select * from profiles where role='secretariat'")).length,1);
+});

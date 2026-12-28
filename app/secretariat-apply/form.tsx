@@ -55,7 +55,7 @@ function Conditional({
     </AnimatePresence>
   );
 }
-export function ApplicationForm({preview=false}:{preview?:boolean}) {
+export function ApplicationForm({preview:adminPreview=false}:{preview?:boolean}) {
   const [data, set] = useState<Draft>(draft);
   const [step, stage] = useState(0),
     [direction, dir] = useState(1);
@@ -131,7 +131,7 @@ export function ApplicationForm({preview=false}:{preview?:boolean}) {
     lock(true);
     fail("");
     try {
-      const response = await fetch("/api/secretariat/apply"+(preview?"?preview=1":""), {
+      const response = await fetch("/api/secretariat/apply"+(adminPreview?"?preview=1":""), {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fields: final, website: website.current?.value ?? "" }),
       }).then(r => r.json());

@@ -1,3 +1,6 @@
+import { settings, catalog } from "@/lib/launch";
+import { Launch, Manager } from "../launch";
+import { DelegateAdmin } from "../delegates";
 import { notFound, redirect } from "next/navigation";
 import {
   type Role,
@@ -25,6 +28,11 @@ type PageProps = {
   params: Promise<{ role: string }>;
   searchParams: Promise<{
     tab?: string;
+    prepare?:string;
+    format?:string;
+    competition?:string;
+    payment?:string;
+    allocation?:string;
     department?: string;
     reference?: string;
     state?: string;
@@ -60,7 +68,10 @@ const tabs = {
     ["schedule", "Itinerary"],
   ],
   admin: [
-    ["overview", "Registrations"],
+    ["launch", "Launch Control"],
+    ["formats", "Committees & Formats"],
+    ["delegates", "Delegates"],
+    ["overview", "Legacy registrations"],
     ["secretariat", "Secretariat Applications"],
     ["waitlist", "Waitlist"],
     ["announcements", "Announcements"],
@@ -77,7 +88,7 @@ export default async function Dashboard({ params, searchParams }: PageProps) {
   if (requested !== role) redirect(base);
   const q = await searchParams;
   const links = [...tabs[role], ["profile", "My profile"]];
-  const tab = links.find(([k]) => k === q.tab)?.[0] || "overview";
+  const tab = links.find(([k]) => k === q.tab)?.[0] || (role==="admin"?"launch":"overview");
   const list = await collect<Committee>((a, b) =>
     db
       .from("committees")
@@ -127,10 +138,13 @@ export default async function Dashboard({ params, searchParams }: PageProps) {
     if (tab === "guides") return <Guides list={list} />;
     if (tab === "schedule") return <Schedule slots={await slots()} />;
     if (role === "admin") {
+      if (tab === "launch") return <Launch flags={await settings()}/>;
+      if (tab === "formats") return <Manager items={await catalog(db,true)}/>;
+      if (tab === "delegates") return <DelegateAdmin db={db} query={q}/>;
       if (tab === "announcements") {
         const {data,error}=await db.rpc("mail_overview");
         if (error || !data) return <p role="alert">Announcements unavailable. Refresh to retry.</p>;
-        return <Announcements audience={data.audience} campaigns={data.campaigns} />;
+        return <Announcements prepare={q.prepare} audience={data.audience} campaigns={data.campaigns} />;
       }
       if (tab === "waitlist")
         return <WaitlistAdmin initial={await readWaitlist("", 1)} />;

@@ -35,6 +35,7 @@ test("Verified roster binding, department isolation, task permissions, cooldown 
     insert into secretariat_tasks(title,description,department,assignee_roster_id)
       select full_name,'Test task',department,id from secretariat_roster;
     insert into secretariat_tasks(title,description,department) values('Shared','Team task','Media'),('Ops','Other','Ops');`);
+  await run(`set request.headers='{"x-tnts-intake":"fixture"}'`);
   const input = {
   full_name: "Test Applicant",
   email: " User@Example.invalid ",
@@ -68,6 +69,7 @@ test("Verified roster binding, department isolation, task permissions, cooldown 
      values('TNTS-DEL-0123456789ABCD','Test Delegate','fixture@example.invalid','919000000001','Test school','Delhi','mun','${competition}','First time')`);
   const campaign={campaign:randomUUID(),subject:"Test",body:"Test release",expected:1};
   await db.query("select mail_dispatch('fixture','create',$1)",[JSON.stringify(campaign)]);
+  await run(`set request.headers='{}'`);
   const privateTables=['secretariat_applications','delegate_registrations','waitlist','waitlist_broadcasts','waitlist_broadcast_logs'];
   for(const table of privateTables)assert.equal((await rows("select * from "+table)).length,1,table);
   const task=(await one("select id from secretariat_tasks where title='Lead Person'")).id;

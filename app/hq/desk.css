@@ -1,0 +1,26 @@
+.deskGrid,.sealed{background-image:linear-gradient(to right,color-mix(in srgb,var(--stroke) 42%,transparent) 1px,transparent 1px);background-size:max(7vw,60px) 100%}
+.deskGrid{min-height:85svh;padding:clamp(40px,7vw,110px) 0}
+.deskGrid .desk{max-width:1120px}
+.desk{min-width:0;overflow-wrap:anywhere}
+.deskGrid .desk h1{font:800 clamp(2rem,7.5vw,6rem)/1.06 var(--unbounded);letter-spacing:-.06em;margin:32px 0}
+.deskGrid .desk h1 em{color:var(--accent);font-style:normal}
+.deskGrid .desk>h2{margin:3rem 0 1.2rem;font:700 clamp(1.25rem,3vw,2rem) var(--unbounded)}
+.deskGrid .desk>p{max-width:54ch;margin:24px 0}
+.credential,.deskCard{border:1px solid var(--stroke);padding:clamp(16px,2.3vw,34px);background:var(--panel);min-width:0;overflow-wrap:anywhere}
+.credential{border-left:4px solid var(--brand);gap:16px}
+.credential h2,.deskCard h3{font:700 clamp(1.1rem,2vw,1.55rem)/1.35 var(--unbounded);margin:0;letter-spacing:-.035em}
+.deskMeta,.deskTag,.credential small,.deskCard small,.deskCard summary{font:650 .74rem/1.65 var(--jetbrains),monospace;letter-spacing:.035em;color:var(--dim);text-transform:uppercase}
+.deskMeta a,.deskCard summary,.deskCard[data-priority=urgent] b,.deskTag{color:var(--accent)}
+.deskTag{padding:4px 10px;border:1px solid currentColor;background:var(--wash)}
+.deskCard{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+.deskCard[data-pinned=true],.deskCard[data-priority=urgent]{border-top:3px solid var(--brand)}
+.deskCard p,.credential p{margin:0;white-space:pre-line;line-height:1.6}
+.deskCard .mailToggle{display:flex;align-items:center;gap:12px}
+.deskCard summary{cursor:pointer;padding:10px 0}
+.revision{padding:16px;border-left:2px solid var(--brand);background:var(--wash)}
+.deskCard :is(input,select,textarea){border-radius:2px;min-width:0;max-width:100%}
+.deskCard .row>*{min-width:0;max-width:100%}
+.deskCard [role=status]{color:var(--accent)}
+.deskCard :disabled{opacity:.65}
+.deskCard .split,.credential.split,.deskMeta.split{display:flex;flex-wrap:wrap;gap:14px}
+.deskCard .textLink{justify-self:start}

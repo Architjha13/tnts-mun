@@ -13,6 +13,7 @@ import {
   type Application,
 } from "@/lib/applications";
 import { Export } from "./form";
+import { Grant } from "./team";
 import { Review } from "./review";
 import { timeInDelhi } from "@/lib/model";
 
@@ -152,8 +153,7 @@ export async function Applicants({
       </form>
       {!rows.length && <p className="notice">No applications in this view.</p>}
       {rows.map((r) => (
-        <DossierDrawer
-          key={r.id}
+        <div key={r.id} className="hqApplicant"><DossierDrawer
           label={"Application " + r.application_code}
           summary={
             <>
@@ -237,6 +237,8 @@ export async function Applicants({
             assigned={r.accepted_department} accepted={r.accepted_delivery}
             rejected={r.rejected_delivery} />
         </DossierDrawer>
+          {r.status==="accepted"&&<Grant applicant={{id:r.id,full_name:r.full_name||"",email:r.email||"",department:r.accepted_department||r.primary_department||""}}/>}
+        </div>
       ))}
       <div className="row">
         {page > 1 && (

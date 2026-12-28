@@ -10,8 +10,8 @@ export default async function Register({searchParams}:{searchParams:Promise<{pre
   const items=await catalog(await database());
   return <>
     {preview && <PreviewNotice/>}
-    <section className="wrap seasonPage">
-      <div className="micro">[ CHAPTER II // PARTICIPANT ENTRY ]</div>
+    <section className="wrap seasonPage entryDossier">
+      <div className="micro">[ DOSSIER 03 // CHAPTER II ]</div>
       <h1>Register <em>your entry.</em></h1>
       {items.length?<RegistrationForm items={items} initial={q.event} preview={preview}/>:
         <p className="notice">{preview?"Publish at least one competition in the CMS to preview the form.":"No competitions are available yet."} <a className="textLink" href="/#waitlist">Join the waitlist</a></p>}

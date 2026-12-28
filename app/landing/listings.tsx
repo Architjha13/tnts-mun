@@ -11,7 +11,7 @@ export function Listings({items,preview,open}:{items:Competition[];preview:boole
     <div className="wrap stack">
       <div className="micro">[ CHAPTER II // {preview?"ADMIN PREVIEW":"COMPETITIONS"} ]</div>
       <div className="split"><h2>Committees <em>&amp; Formats</em></h2>
-        <button className="textLink" aria-expanded={archive} onClick={()=>toggle(!archive)}>{archive?"[ BACK TO CHAPTER II ]":"[ VIEW CHAPTER I ARCHIVE ]"}</button>
+        <button className="archiveKey" aria-expanded={archive} onClick={()=>toggle(!archive)}>{archive?"[ BACK TO CHAPTER II ]":"[ VIEW CHAPTER I ARCHIVE ]"}</button>
       </div>
       {!archive && <>
         <div className="launchPills">{(["all",...formats] as const).map(k=><button key={k} aria-pressed={filter===k} onClick={()=>setFilter(k)}>

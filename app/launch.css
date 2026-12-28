@@ -1,7 +1,4 @@
 .seasonPage { padding-block:clamp(48px,7vw,108px); }
-.seasonPage h1,.launchWall h1 { font:750 clamp(1.9rem,5vw,4.5rem)/1.12 var(--display,Inter); letter-spacing:-.045em; margin:22px 0; overflow-wrap:anywhere; }
-.launchWall { padding:clamp(22px,5vw,72px); border:1px solid var(--stroke); border-top:3px solid var(--brand); background:linear-gradient(130deg,var(--panel) 55%,var(--wash)); }
-.launchWall .btn { margin-top:24px; }
 .previewBar { font:650 .78rem/1.6 var(--mono,monospace); padding:14px 5vw; text-align:center; color:var(--ink); background:var(--wash); }
 .previewBar a { text-decoration:underline; }
 .launchPills { display:flex; gap:8px; flex-wrap:wrap; }
@@ -17,3 +14,30 @@
 .chapterForm .micro {margin-top:12px;}
 .chapterForm [role=alert] {color:var(--accent);}
 @media(max-width:480px){.hero .intro .kicker{flex-wrap:wrap;row-gap:4px;}}
+
+.entryDossier{max-width:1120px}
+.entryDossier h1,#competitions h2{font:800 clamp(1.9rem,5vw,4.4rem)/1.12 var(--unbounded);letter-spacing:-.055em;margin:22px 0;overflow-wrap:anywhere}
+.entryDossier h1 em,#competitions h2 em{font-style:normal;color:var(--accent)}
+.chapterForm.panel,.entryReceipt{padding:clamp(16px,3.4vw,50px);border:1px solid var(--stroke);border-top:4px solid var(--brand);background:var(--panel);border-radius:0}
+.entryReceipt{margin-top:32px;max-width:760px;scroll-margin-top:165px}
+.entryReceipt strong{font:700 clamp(.95rem,3vw,1.65rem) var(--jetbrains);border-block:1px dashed var(--outline);padding:22px 0;color:var(--accent);overflow-wrap:anywhere}
+.entryReceipt h3{font:750 clamp(1.35rem,3vw,2.4rem)/1.2 var(--unbounded)}
+.chapterForm .micro{display:flex;align-items:center;gap:14px;margin-block:28px 8px;color:var(--accent)}
+.chapterForm .micro:after{content:"";height:1px;flex:1;background:var(--stroke)}
+.chapterForm label{font-weight:600;min-width:0}
+.chapterForm :is(input,select,textarea),.launchAdmin :is(input:not([type=checkbox]),textarea,select){border-radius:2px;min-width:0;max-width:100%;background:var(--bg)}
+:is(.chapterForm,.desk,.launchAdmin,.formatKeys,.launchPills) :is(input,textarea,select,button):focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.formatKeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.formatKeys button{display:flex;align-items:flex-start;flex-direction:column;gap:14px;border:1px solid var(--outline);text-align:left;padding:16px 12px;color:var(--ink);font:650 .88rem/1.4 var(--unbounded);overflow-wrap:anywhere}
+.formatKeys button:disabled{color:var(--dim);background:var(--bg);border-color:var(--stroke);cursor:not-allowed}
+.formatKeys button[aria-pressed=true],.launchPills button[aria-pressed=true]{background:#c5102a;color:white;border-color:#c5102a}
+.formatKeys small,.archiveKey,.launchPills button{font:650 .72rem/1.45 var(--jetbrains);color:inherit}
+.launchPills button,.archiveKey{min-height:42px}
+.archiveKey{border-block:1px solid var(--outline);color:var(--accent);padding:9px 4px}
+#competitions .split{display:flex;flex-wrap:wrap;gap:14px}
+#competitions{scroll-margin-top:115px}
+#competitions .eventPrint{border-radius:0}
+#competitions .eventPrint h3{font-family:var(--unbounded);line-height:1.24;letter-spacing:-.04em}
+@media(hover:hover){.formatKeys button:enabled:hover,.launchPills button:hover,.archiveKey:hover{border-color:var(--brand)}}
+@media(prefers-reduced-motion:no-preference){.archiveKey,.launchPills button,.formatKeys button{transition:background-color .14s,color .14s,border-color .14s}}
+@media(max-width:940px){.formatKeys{grid-template-columns:repeat(2,minmax(0,1fr))}.formatKeys button:last-child{grid-column:1/-1}.formatKeys button{font-size:.78rem;padding:12px 9px}.formatKeys small{font-size:.63rem}.launchPills button{padding:8px 11px;font-size:.69rem}}

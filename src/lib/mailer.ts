@@ -1,7 +1,7 @@
 import "server-only";
 import { createTransport } from "nodemailer";
 import { z } from "zod";
-import { letter, type Job, type Kind } from "./letters";
+import { letter, type Job, type Kind, type HQKind } from "./letters";
 import type { DB } from "@/lib/db";
 
 const official = "theneartouchsummit@gmail.com";
@@ -49,7 +49,7 @@ export async function testMessage(db:DB, subject:string, body:string) {
   if(quota.state!=="sending") return quota.state;
   return send("test",{id:"",email:official,name:"TNTS team",subject,body});
 }
-export async function deliver(db:DB,kind:Exclude<Kind,"test">,input:Record<string,unknown>,op="claim",invite="") {
+export async function deliver(db:DB,kind:Exclude<Kind,"test"|HQKind>,input:Record<string,unknown>,op="claim",invite="") {
   if (kind==="accepted" && (op!=="decision" || input.send!==true || !invite))
     throw Error("Acceptance delivery unavailable");
   const job=await dispatch(db,op,{...input,kind,ready:configured(kind)});
@@ -61,4 +61,26 @@ export async function deliver(db:DB,kind:Exclude<Kind,"test">,input:Record<strin
     console.error("TNTS delivery receipt unavailable",kind);
     return "uncertain";
   }
+}
+
+// A database claim binds the recipient list to the active roster and reserves Gmail quota.
+// Only aggregate results leave this module.
+export async function notifyHQ(db:DB,kind:HQKind,target:string) {
+  if(!configured(kind)) return "Email unavailable. Check Gmail configuration.";
+  try {
+    const {data,error}=await db.rpc("hq_claim",{proof:process.env.TNTS_MAIL_KEY,target,kind});
+    if(error||!data) return "Notification unavailable.";
+    if(data.state==="cooldown") return "No email sent. Check task status or wait one hour between notifications.";
+    if(data.state==="limited") return "Daily mail limit reached.";
+    if(data.state!=="sending") return "No active recipients.";
+    const recipients=data.recipients as {email:string;name:string}[];
+    let sent=0;
+    for(let i=0;i<recipients.length;i+=3){
+      const batch=await Promise.all(recipients.slice(i,i+3).map(person=>send(kind,{
+        ...person,id:target,subject:data.subject,body:data.body,code:data.code,priority:data.priority,due:data.due
+      })));
+      sent+=batch.filter(s=>s==="sent").length;
+    }
+    return "Gmail accepted "+sent+" of "+recipients.length+" notifications.";
+  } catch { return "Delivery unconfirmed. Check Gmail Sent."; }
 }

@@ -90,7 +90,7 @@ export async function recoveryEmail(email:string,code?:string){
   const subject=code?"[TNTS] Your Password Reset Code":"[TNTS] Your password was changed";
   const title=code?"Reset your password":"Password change notice";
   const note=code?"This code expires in 15 minutes. Never share it. If you didn't request it, ignore this email.":
-    "An administrator changed your TNTS password. Contact the summit team immediately if you did not request this. Sign in and change your password.";
+    "An administrator changed your TNTS password. Contact the summit team immediately if you did not request this. Set your own password at https://tnts-mun.vercel.app/forgot-password.";
   if(code!==undefined&&!/^[0-9]{6}$/.test(code))return false;
   const html=`<!doctype html><html lang="en"><body style="background:#0c0c0e;margin:0;padding:24px">
   <div style="max-width:490px;margin:auto;padding:32px;background:#18181b;border-top:4px solid #ce1132;color:#faf9f7;font:16px/1.6 Arial,sans-serif">

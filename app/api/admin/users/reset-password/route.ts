@@ -15,8 +15,9 @@ export const POST=adminPost(form,async(session,input,req,adminId)=>{
     admin_id:adminId,action:"password_reset",target_email:email,metadata:{mode,state:"requested"}
   }).select("id").single();
   if(error||!log)return fail("Audit service unavailable. No action taken.",503);
+  const logId=log.id;
   async function record(state:string){
-    const {error}=await db.from("admin_audit_logs").update({metadata:{mode,state}}).eq("id",log.id);
+    const {error}=await db.from("admin_audit_logs").update({metadata:{mode,state}}).eq("id",logId);
     if(error)console.warn("Could not finalize recovery audit");
   }
   if(!await allowed(db,req,"manual",email)||mode==="send_otp"&&!await allowed(db,req,"request",email)){

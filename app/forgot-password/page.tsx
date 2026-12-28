@@ -1,5 +1,6 @@
 import { Recovery } from "./recovery";
 import "./recovery.css";
+export const dynamic="force-dynamic";
 export const metadata={title:"Account recovery",robots:{index:false}};
 export default async function Forgot({searchParams}:{searchParams:Promise<{notice?:string}>}){
   const {notice}=await searchParams;

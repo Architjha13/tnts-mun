@@ -135,7 +135,7 @@ export function FAQ() {
                   {i === questions.length - 1 && (
                     <>
                       {" "}
-                      <a href="/secretariat-apply">Apply to the Secretariat</a>.
+                      <a href="/secretariat-apply">Check Secretariat applications</a>.
                     </>
                   )}
                 </p>

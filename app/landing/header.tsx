@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Logout } from "../login/form";
-import { delegatesOpen } from "@/lib/season";
+
 import { Brand } from "../brand";
 
 export function Wordmark() {
@@ -75,7 +75,7 @@ function AccountControls({ role, close }: { role?: Role; close: () => void }) {
     </div>
   );
 }
-export function SiteHeader({ role }: { role?: Role }) {
+export function SiteHeader({ role, delegatesOpen, team }: { role?: Role; delegatesOpen:boolean; team:boolean }) {
   const path = usePathname();
   const [open, set] = useState(false),
     [active, mark] = useState("");
@@ -118,8 +118,8 @@ export function SiteHeader({ role }: { role?: Role }) {
     ["/#past-conferences", "Past conferences"],
     ["/#secretariat", "Chapter I Team"],
     ["/#community", "Community"],
-    ...(delegatesOpen ? [["/registration", "Registration"]] : []),
-    ["/secretariat-apply", "Secretariat Applications"],
+    ...(delegatesOpen ? [["/register", "Register"]] : []),
+    ["/secretariat-apply", team ? "Secretariat Applications" : "Secretariat Closed"],
   ];
   return (
     <header className="siteHeader">

@@ -11,7 +11,8 @@ import "lenis/dist/lenis.css";
 import "./site.css";
 import { Announcement } from "./landing/announcement";
 import { Gavel } from "./landing/gavel";
-import { delegatesOpen } from "@/lib/season";
+import "./launch.css";
+import { settings, accepting } from "@/lib/launch";
 import { Motion } from "./landing/motion";
 
 const display = localFont({
@@ -28,7 +29,7 @@ const mono = localFont({
 });
 const title = "The Near Touch Summit | TNTS MUN";
 const description =
-  "Chapter II brings MUN, Debates, Moot Court and Youth Parliament to The Near Touch Summit. Apply to the Secretariat, join the waitlist or explore Chapter I (2026).";
+  "Chapter II brings MUN, Debates, Moot Court and Youth Parliament to The Near Touch Summit. Check registration dates, follow announcements and explore Chapter I (2026).";
 export const metadata: Metadata = {
   metadataBase: siteURL,
   title: { default: title, template: "%s | TNTS MUN" },
@@ -73,7 +74,9 @@ export default async function Layout({
   children: React.ReactNode;
 }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
-  const session = await account().catch(() => null);
+  const [session,flags] = await Promise.all([account().catch(() => null),settings()]);
+  const delegatesOpen=accepting(flags);
+  const teamOpen=flags.secretariat_apps_open;
   return (
     <html
       className={display.variable + " " + mono.variable}
@@ -93,12 +96,12 @@ export default async function Layout({
         <a href="#main" className="skip">
           Skip to content
         </a>
-        {!delegatesOpen && <Announcement />}
-        <SiteHeader role={session?.profile.role} />
+        <Announcement open={delegatesOpen} team={teamOpen} live={flags.chapter2_edition_live}/>
+        <SiteHeader delegatesOpen={delegatesOpen} team={teamOpen} role={session?.profile.role} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
+        <Footer delegatesOpen={delegatesOpen} team={teamOpen}/>
       </body>
     </html>
   );

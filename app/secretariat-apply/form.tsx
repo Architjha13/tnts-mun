@@ -55,7 +55,7 @@ function Conditional({
     </AnimatePresence>
   );
 }
-export function ApplicationForm() {
+export function ApplicationForm({preview:adminPreview=false}:{preview?:boolean}) {
   const [data, set] = useState<Draft>(draft);
   const [step, stage] = useState(0),
     [direction, dir] = useState(1);
@@ -131,11 +131,13 @@ export function ApplicationForm() {
     lock(true);
     fail("");
     try {
-      const response = await fetch("/api/secretariat/apply", {
+      const response = await fetch("/api/secretariat/apply"+(adminPreview?"?preview=1":""), {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fields: final, website: website.current?.value ?? "" }),
       }).then(r => r.json());
-      if (response.code) {
+      if (response.preview) {
+        fail("Preview passed. No application saved or email sent.");
+      } else if (response.code) {
         sealed(response.code);
         requestAnimationFrame(() => {
           head.current?.focus({ preventScroll: true });
@@ -145,7 +147,7 @@ export function ApplicationForm() {
         });
         return;
       }
-      fail(response.error || "Please try again.");
+      else fail(response.error || "Please try again.");
     } catch {
       fail("Connection interrupted. Please check your connection and retry.");
     }

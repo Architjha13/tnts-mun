@@ -9,11 +9,21 @@ import { Legacy } from "./landing/legacy";
 import { Waitlist } from "./landing/waitlist";
 import { FAQ, Timeline } from "./landing/weekend";
 import { MagneticButton, Watermark } from "./landing/effects";
-import { delegatesOpen } from "@/lib/season";
+import { settings, accepting, previewAllowed, catalog } from "@/lib/launch";
 import { Globe } from "./landing/globe";
-export default function Home() {
+import { database } from "@/lib/db";
+import { PreviewNotice } from "./launch-wall";
+import { Listings } from "./landing/listings";
+export default async function Home({searchParams}:{searchParams:Promise<{preview?:string}>}) {
+  const flags=await settings();
+  const preview=await previewAllowed((await searchParams).preview);
+  const live=preview||flags.chapter2_committees_live;
+  const items=live?await catalog(await database()):[];
+  const team=flags.secretariat_apps_open;
+  const delegatesOpen=accepting(flags);
   return (
     <>
+      {preview && <PreviewNotice/>}
       <section className="hero" aria-labelledby="summit-title">
         <div className="heroMesh" aria-hidden="true" />
         <div className="crimsonLight" aria-hidden="true" />
@@ -25,7 +35,7 @@ export default function Home() {
           </span>
           <div className="intro">
             <div className="kicker">
-              [ CHAPTER II // DELHI ] <i /> Multi-format youth summit
+              [ CHAPTER II // {flags.chapter2_edition_live?"LIVE":"COMING SOON"} ] <i /> Multi-format youth summit
             </div>
             <h1 id="summit-title">
               <span>
@@ -55,24 +65,25 @@ export default function Home() {
               </div>
             )}
             <p className="chapterLead">
-              MUN, Debates, Moot Court and Youth Parliament. Apply to the
-              Secretariat or <a href="/#waitlist">join the Chapter II waitlist</a>.
+              MUN, Debates, Moot Court and Youth Parliament.{" "}
+              {live ? <a href="#competitions">Explore Chapter II formats</a> : <a href="/#waitlist">Join the Chapter II waitlist</a>}.
             </p>
             <div className="row">
               <MagneticButton>
                 <a className="btn register" href="/secretariat-apply">
-                  Secretariat Applications <ArrowUpRight />
+                  {team?"Secretariat Applications":"Secretariat Closed"} <ArrowUpRight />
                 </a>
               </MagneticButton>
-              <DelegateButton />
+              <DelegateButton delegatesOpen={delegatesOpen}/>
             </div>
           </div>
         </div>
       </section>
-      {!delegatesOpen && <Waitlist />}
+      {live && <Listings items={items} preview={preview} open={delegatesOpen}/>}
+      <Waitlist />
       <Highlights video={embed(process.env.RECAP_URL)} />
-      <Legacy />
-      <Darkroom />
+      <Legacy archive={!live}/>
+      <Darkroom team={team}/>
       <Timeline />
       <FAQ />
       <Community />

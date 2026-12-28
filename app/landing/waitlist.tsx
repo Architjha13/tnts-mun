@@ -145,7 +145,7 @@ export function Waitlist() {
           </h2>
           <p>
             Get Chapter II committee announcements, competition formats and
-            registration dates by email. Delegate registration opens later.
+            registration news by email.
             Joining the waitlist does not reserve a seat.
           </p>
         </div>

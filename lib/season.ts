@@ -1,2 +1,2 @@
-// Reopen only after removing the matching restrictive registration policies in Supabase.
+// Legacy account registrations only. Chapter II uses site_settings in lib/launch.ts.
 export const delegatesOpen = false;

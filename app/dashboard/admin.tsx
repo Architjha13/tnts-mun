@@ -136,7 +136,7 @@ export async function Queue({
     .range((page - 1) * size, page * size - 1);
   const rows = checked(result) as Application[];
   const total = result.count || 0;
-  const link = (p: number) => root + "?page=" + p + "&status=" + state;
+  const link = (p: number) => root + "?tab=overview&page=" + p + "&status=" + state;
   return (
     <>
       <div className="split">
@@ -148,7 +148,7 @@ export async function Queue({
           All
         </a>
         {Object.entries(statusLabel).map(([k, v]) => (
-          <a key={k} aria-current={k === state} href={root + "?status=" + k}>
+          <a key={k} aria-current={k === state} href={root + "?tab=overview&status=" + k}>
             {v}
           </a>
         ))}

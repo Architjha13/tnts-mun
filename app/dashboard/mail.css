@@ -1,6 +1,6 @@
 .mailDesk, .mailDesk > *, .mailPreview, .mailConfirm { min-width: 0; overflow-wrap: anywhere; }
 .mailDesk textarea { min-height: 10rem; resize: vertical; }
-.mailDesk .mailPreview { background:#18181b; color:#faf9f7; border-top:4px solid #cf1533; padding:clamp(16px,4vw,32px); }
+.mailDesk .mailPreview, .launchAdmin .mailPreview { background:#18181b; color:#faf9f7; border-top:4px solid #cf1533; padding:clamp(16px,4vw,32px); }
 .mailPreview small { color:#ff6479; font:700 13px var(--mono, monospace); }
 .mailPreview h3, .mailPreview p { color:inherit; margin-block:1rem; white-space:pre-wrap; }
 .mailPreview > div { border-top:1px solid #444; padding-top:1rem; font-size:.84rem; }

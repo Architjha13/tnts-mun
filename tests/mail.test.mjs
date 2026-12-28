@@ -105,7 +105,7 @@ test("Every email escapes user input, includes plain text and isolates private l
   assert.equal(verifyId(token,secret),id);
   assert.equal(verifyId(token+"x",secret),null);
   assert.equal(verifyId(token,"z".repeat(32)),null);
-  for(const kind of ["test","broadcast","welcome","receipt","accepted","rejected"]) {
+  for(const kind of ["test","broadcast","welcome","receipt","delegate","allotment","accepted","rejected"]) {
     const m=letter(kind,{id,name:"<img> & Pat",code:"TNTS-27-1234",department:"Tech & Web",subject:"<img>",body:"<img>\nLine 2"},secret,invite);
     assert(!m.html.includes("<img>"));
     assert(m.html.includes("&lt;img&gt;"));

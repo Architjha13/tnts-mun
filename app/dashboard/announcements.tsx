@@ -24,8 +24,11 @@ async function post(input:object) {
   if(!res.ok) throw Error("Request failed");
   return data as {state:string;sent?:number};
 }
-export function Announcements({audience,campaigns}:{audience:number;campaigns:Campaign[]}) {
-  const [subject,title]=useState(""),[body,write]=useState("");
+export function Announcements({audience,campaigns,prepare}:{audience:number;campaigns:Campaign[];prepare?:string}) {
+  const draft = prepare==="formats"
+    ? ["Chapter II committees and formats are live","Explore the competitions and agendas for Chapter II at https://tnts-mun.vercel.app/#competitions"]
+    : prepare==="delegates" ? ["Chapter II registration is open","Choose your competition and register at https://tnts-mun.vercel.app/register"] : ["",""];
+  const [subject,title]=useState(draft[0]),[body,write]=useState(draft[1]);
   const [busy,start]=useState(""),[note,show]=useState("");
   const [selected,select]=useState<Campaign|null>(null);
   const confirm=useRef<HTMLDialogElement>(null),pause=useRef(false);
@@ -66,6 +69,7 @@ export function Announcements({audience,campaigns}:{audience:number;campaigns:Ca
   return <section className="stack mailDesk">
     <div className="split"><h3>Announcements</h3><span className="badge">{audience} subscribed</span></div>
     <p>Send Chapter II news to subscribed waitlist members. Up to 350 broadcast attempts per rolling 24 hours, shared across announcements.</p>
+    {draft[0] && <p className="notice">Prepared draft only. Verify the public page is open before sending.</p>}
     <div className="panel stack">
       <label>Subject<input maxLength={150} value={subject} disabled={!!busy} onChange={e=>title(e.target.value)} /></label>
       <label>Announcement body<textarea rows={7} maxLength={6000} value={body} disabled={!!busy} onChange={e=>write(e.target.value)} /></label>

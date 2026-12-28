@@ -21,7 +21,7 @@ function transport() {
 }
 
 export async function dispatch(db: DB, op: string, payload: Record<string,unknown>) {
-  const {data,error}=await db.rpc("mail_dispatch",{proof:process.env.TNTS_MAIL_KEY,op,payload});
+  const {data,error}=await db.rpc(payload.kind==="delegate" || payload.kind==="allotment" ? "delegate_mail" : "mail_dispatch",{proof:process.env.TNTS_MAIL_KEY,op,payload});
   if (error || !data?.state) throw Error("Delivery service unavailable");
   return data as Job & {state:string};
 }

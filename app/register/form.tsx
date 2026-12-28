@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import { formats,names,registration,checkEntry,type Competition } from "@/lib/chapter";
 function Contact({prefix=""}:{prefix?:string}){
   return <>
@@ -9,12 +9,14 @@ function Contact({prefix=""}:{prefix?:string}){
   </>;
 }
 export function RegistrationForm({items,initial,preview}:{items:Competition[];initial?:string;preview:boolean}){
+  const receipt=useRef<HTMLDivElement>(null);
   const [item,pick]=useState(items.find(i=>i.slug===initial)||items[0]);
   const [size,resize]=useState(item.team_size_min);
   const [error,fail]=useState(""),[code,done]=useState(""),[busy,setBusy]=useState(false);
+  useEffect(()=>{if(code) receipt.current?.focus();},[code]);
   function choose(c:Competition){pick(c);resize(c.team_size_min);fail("");}
   const alternatives=items.filter(c=>c.format===item.format && c.id!==item.id && c.team_size_min<=size && c.team_size_max>=size);
-  if(code) return <div role="status" className="panel stack">
+  if(code) return <div ref={receipt} tabIndex={-1} role="status" className="panel stack">
     <h3>{preview?"Validation passed. No record or email created.":"Registration received"}</h3>
     <strong>{code}</strong>
     {preview?<button className="btn" onClick={()=>done("")}>Test another entry</button>:<p>Save this code. Your allotment will be confirmed separately.</p>}

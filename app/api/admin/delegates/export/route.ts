@@ -15,7 +15,7 @@ export async function GET(req:Request){
     const columns=["registration_code","full_name","email","phone_whatsapp","institution","city_state","format",
       "primary_competition_id","preference_2_id","preference_3_id","experience_summary","team_members","payment_reference",
       "payment_status","allotment_status","allotted_portfolio","receipt_delivery","allotment_delivery","last_emailed_status","last_emailed_at","created_at"] as const;
-    const csv=[columns.map(quote).join(","),...rows.map(row=>columns.map(k=>{
+    const csv=[columns.map(k=>quote(k.replace(/_id$/, "_name"))).join(","),...rows.map(row=>columns.map(k=>{
       const val=row[k];
       if(k==="team_members") return quote(JSON.stringify(val));
       if(k.endsWith("_id")) return quote(items.find(c=>c.id===val)?.name||val);

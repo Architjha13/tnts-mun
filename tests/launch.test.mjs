@@ -1,10 +1,9 @@
-import { application, departments } from "../lib/applications.ts";
+import { checkEntry, registration } from "../lib/chapter.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import { toCsv } from "../lib/csv.ts";
 
 test("Chapter II gates, preview boundaries, capacity and duplicate-safe mail", async t => {
   const db=new PGlite();
@@ -15,9 +14,6 @@ test("Chapter II gates, preview boundaries, capacity and duplicate-safe mail", a
     "migrations/upgrade_secretariat_applications","migrations/security_hardening_and_emails","migrations/security_hardening_and_emails"])
     await run(readFileSync("supabase/"+path+".sql","utf8"));
   const user=randomUUID(), admin=randomUUID(), campaign=randomUUID(), id=randomUUID(), other=randomUUID();
-  const dispatch=async(op,p={},proof='fixture')=>(await db.query(
-    "select public.mail_dispatch($1,$2,$3) as r",[proof,op,JSON.stringify(p)])).rows[0].r;
-  const overview=async()=>(await db.query("select mail_overview() as r")).rows[0].r;
   await run(`insert into auth.users(id,email,raw_user_meta_data) values
     ('${user}','test@example.invalid','{"full_name":"Test Student"}'),
     ('${admin}','staff@example.invalid','{"full_name":"Test Staff"}');
@@ -41,12 +37,12 @@ test("Chapter II gates, preview boundaries, capacity and duplicate-safe mail", a
     ('${campaign}','test','Test Council','TC','mun','published',1),
     ('${other}','hidden','Hidden','HD','mun','draft',null)`);
   await assert.rejects(run("delete from site_settings"));
-  await run(`reset role;set role anon;set request.headers='{"x-tnts-intake":"fixture"}'`);
+  await run(`reset role;reset request.jwt.claim.sub;set role anon;set request.headers='{"x-tnts-intake":"fixture"}'`);
   assert.equal(await one("select * from chapter2_competitions"),undefined);
   const insert=`insert into delegate_registrations(id,registration_code,full_name,email,phone_whatsapp,institution,city_state,format,primary_competition_id,experience_summary)
    values('${id}','TNTS-DEL-0123456789ABCD','Test Delegate','fixture@example.invalid','919000000001','Test school','Delhi','mun','${campaign}','First time')`;
   await assert.rejects(run(insert));
-  await run("reset role;set role authenticated;update site_settings set chapter2_committees_live=true, delegate_apps_open=true,secretariat_apps_open=false;reset role");
+  await run(`reset role;set role authenticated;set request.jwt.claim.sub='${admin}';update site_settings set chapter2_committees_live=true, delegate_apps_open=true,secretariat_apps_open=false;reset role;reset request.jwt.claim.sub`);
   await run(migration);
   await run("set role anon");
   assert.equal((await db.query("select * from chapter2_competitions")).rows.length,1);
@@ -56,11 +52,40 @@ test("Chapter II gates, preview boundaries, capacity and duplicate-safe mail", a
   assert.equal((await mail('claim',{kind:'delegate'})).state,'sending');
   assert.equal((await mail('finish',{kind:'delegate',outcome:'sent'})).state,'sent');
   assert.equal((await mail('claim',{kind:'delegate'})).state,'duplicate');
-  await run("reset role;set role authenticated");
+  await assert.rejects(mail('decision',{kind:'allotment'}));
+  await run(`reset role;set role authenticated;set request.jwt.claim.sub='${user}'`);
+  assert.equal(await one("select * from delegate_registrations"),undefined);
+  await assert.rejects(mail('decision',{kind:'allotment'}));
+  await run(`set request.jwt.claim.sub='${admin}'`);
   const decide=async()=>mail("decision",{kind:"allotment",version:(await one("select updated_at::text as v from delegate_registrations")).v,status:"allotted",payment:"verified",portfolio:"Test seat",send:true});
   assert.equal((await decide()).portfolio,"Test seat");
   assert.equal((await mail('finish',{kind:'allotment',outcome:'sent'})).state,'sent');
   assert.equal((await decide()).state,'duplicate');
   assert.equal((await one("select * from site_settings")).updated_by,admin);
   assert.equal((await one("select * from site_settings")).secretariat_apps_open,false);
+});
+
+test("Registration checks team sizes, unique preferences and protected fields",()=>{
+  const id=randomUUID(), second=randomUUID(), third=randomUUID();
+  const contact={full_name:"Test Person",email:"Lead@example.org",phone_whatsapp:"+91 90000 00000"};
+  const lead=registration.parse({...contact,format:"mun",institution:"College",city_state:"Delhi",
+    primary_competition_id:id,preference_2_id:second,preference_3_id:third,
+    experience_summary:"New participant",team_members:[],payment_reference:null});
+  assert.equal(lead.email,"lead@example.org");
+  for(const field of ["allotment_status","payment_status","registration_code"])
+    assert(!registration.safeParse({...lead,[field]:"verified"}).success);
+  const items=[id,second,third].map(id=>({id,status:"published",format:"mun",team_size_min:1,team_size_max:1}));
+  assert.equal(checkEntry(lead,items),"");
+  assert(checkEntry({...lead,preference_2_id:id},items));
+  assert(checkEntry(lead,[...items.slice(0,2),{...items[2],status:"draft"}]));
+  for(const format of ["bp_debate","moot_court"]){
+    const team=[{...items[0],format,team_size_min:2,team_size_max:format==="bp_debate"?2:3}];
+    const entry={...lead,format,preference_2_id:null,preference_3_id:null};
+    assert(checkEntry(entry,team));
+    assert(checkEntry({...entry,team_members:[lead]},team));
+    const pair={...entry,team_members:[{...contact,email:"partner@example.org"}]};
+    assert.equal(checkEntry(pair,team),"");
+    const trio={...pair,team_members:[...pair.team_members,{...contact,email:"third@example.org"}]};
+    assert.equal(checkEntry(trio,team)==="",format==="moot_court");
+  }
 });

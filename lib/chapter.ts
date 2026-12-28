@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-export const formats = ["mun","bp_debate","moot_court","youth_parliament","organic_debate"] as const;
-export const names = { mun:"MUN", bp_debate:"British Parliamentary Debate", moot_court:"Moot Court", youth_parliament:"Youth Parliament", organic_debate:"Organic Debate" };
+import { formats } from "./formats.mjs";
+export { formats, names } from "./formats.mjs";
 export const payments = ["unpaid","pending_verification","verified"] as const;
 export const allocations = ["pending","allotted","waitlisted","cancelled"] as const;
 export const switches = ["secretariat_apps_open","chapter2_committees_live","delegate_apps_open","chapter2_edition_live"] as const;

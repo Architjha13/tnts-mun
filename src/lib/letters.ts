@@ -33,8 +33,8 @@ export function validInvite(value: string) {
 export function letter(kind: Kind, job: Job, secret: string, invite: string) {
   const {code,department}=job;
   const name = containsGroupInvite(job.name) ? "there" : job.name;
-  if ((kind === "broadcast" || kind === "test") &&
-      [job.subject,job.body].some(value => containsGroupInvite(value || ""))) {
+  if (["broadcast","test","delegate","allotment"].includes(kind) &&
+      [job.subject,job.body,job.competition,job.portfolio].some(value => containsGroupInvite(value || ""))) {
     throw Error("Group invites are restricted to acceptance mail");
   }
   const origin="https://tnts-mun.vercel.app";

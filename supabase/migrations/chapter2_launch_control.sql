@@ -99,6 +99,11 @@ create or replace function tnts_private.check_entry() returns trigger
 language plpgsql security definer set search_path='' as $$
 declare c public.chapter2_competitions%rowtype; people integer:=1+jsonb_array_length(new.team_members); used integer;
 begin
+ -- BEFORE triggers run ahead of RLS. Check the gateway before touching hidden rows.
+ if current_setting('role') in ('anon','authenticated') and not tnts_private.is_admin() then
+   if not tnts_private.gateway() or not exists(select from public.site_settings
+     where id=1 and delegate_apps_open and chapter2_committees_live) then raise insufficient_privilege; end if;
+ end if;
  select * into c from public.chapter2_competitions where id=new.primary_competition_id for update;
  if not found or c.status<>'published' or c.format<>new.format or people not between c.team_size_min and c.team_size_max
    or exists(select from unnest(array[new.preference_2_id,new.preference_3_id]) p where p is not null and not exists(

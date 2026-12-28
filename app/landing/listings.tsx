@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { formats,names,type Competition } from "@/lib/chapter";
+import { formats,names } from "@/lib/formats.mjs";
+import type { Competition } from "@/lib/chapter";
 import { CommitteeDeck } from "./deck";
 
 export function Listings({items,preview,open}:{items:Competition[];preview:boolean;open:boolean}){

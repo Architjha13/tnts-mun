@@ -1,9 +1,10 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 
-export type Kind = "welcome" | "receipt" | "accepted" | "rejected" | "broadcast" | "test";
+export type Kind = "delegate" | "allotment" | "welcome" | "receipt" | "accepted" | "rejected" | "broadcast" | "test";
 export type Job = {
   id: string; name: string; email: string; code?: string; department?: string;
+  competition?:string; portfolio?:string;
   subject?: string; body?: string;
 };
 
@@ -41,6 +42,19 @@ export function letter(kind: Kind, job: Job, secret: string, invite: string) {
     ? origin+"/api/waitlist/unsubscribe?token="+signedId(job.id,secret) : "";
   let subject="", title="", lines:string[]=[], cta="", link="";
   switch(kind) {
+    case "delegate":
+      subject="Chapter II registration received | "+code;
+      title="Registration received.";
+      lines=["Thank you for registering for "+job.competition+".",
+        "Your registration code: "+code,
+        "Keep this code for your records. Our team will review your entry and email your allotment separately."];
+      break;
+    case "allotment":
+      subject="Chapter II allotment confirmed | "+code;
+      title="Your allotment is confirmed.";
+      lines=["Registration code: "+code,"Your portfolio or team assignment: "+job.portfolio,
+        "Please keep this confirmation for check-in. Reply to this email if your details need correcting."];
+      break;
     case "welcome":
       subject="You're on the Chapter II First-Drop Waitlist";
       title="You're on the list.";

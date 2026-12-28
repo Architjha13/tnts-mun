@@ -1,7 +1,7 @@
 import { CalendarDays, MapPin } from "lucide-react";
 import { Impact } from "./stats";
 import { CommitteeDeck } from "./deck";
-export function Legacy() {
+export function Legacy({archive}:{archive:boolean}) {
   return (
     <section className="legacy" aria-labelledby="chapter">
       <div className="wrap">
@@ -30,7 +30,7 @@ export function Legacy() {
         </div>
         <Impact />
       </div>
-      <CommitteeDeck />
+      {archive && <CommitteeDeck />}
     </section>
   );
 }

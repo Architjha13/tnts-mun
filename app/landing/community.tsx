@@ -3,7 +3,7 @@ import { CopyEmail } from "./copy-email";
 import { communityUrls } from "@/lib/media";
 import { ArrowUpRight } from "lucide-react";
 import { DelhiTime, MagneticButton } from "./effects";
-import { delegatesOpen } from "@/lib/season";
+
 import { Wordmark } from "./header";
 
 function BrandIcon({ network }: { network: string }) {
@@ -97,21 +97,21 @@ export function Community() {
   );
 }
 export const OFFICIAL_CONTACT_EMAIL = "theneartouchsummit@gmail.com";
-export function Footer() {
+export function Footer({delegatesOpen,team}:{delegatesOpen:boolean;team:boolean}) {
   return (
     <footer className="pressFooter">
       <div className="wrap endGrid">
         <div>
           <h2>Explore</h2>
           <a href="/">Home</a>
-          <a href={delegatesOpen ? "/registration" : "/#waitlist"}>
+          <a href={delegatesOpen ? "/register" : "/#waitlist"}>
             {delegatesOpen ? "Delegate registration" : "First-Drop waitlist"}
           </a>
           <a href="/#past-conferences">Past conferences</a>
           <a href="/#secretariat">Chapter I Secretariat</a>
           <a href="/#weekend">48 Hours at TNTS</a>
           <a href="/#faq">FAQs</a>
-          <a href="/secretariat-apply">Secretariat Applications</a>
+          <a href="/secretariat-apply">{team?"Secretariat Applications":"Secretariat Closed"}</a>
           <a href="/login">Account access</a>
         </div>
         <div>

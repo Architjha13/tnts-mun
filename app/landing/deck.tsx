@@ -136,7 +136,7 @@ function Agenda({
     </dialog>
   );
 }
-export function CommitteeDeck() {
+export function CommitteeDeck({historical=false}:{historical?:boolean}) {
   const [current, open] = useState<number | null>(null);
   const [paused, pause] = useState(false);
   const track = useReel(paused || current !== null, false, 67000);
@@ -161,10 +161,10 @@ export function CommitteeDeck() {
           All agendas <ArrowUpRight />
         </button>
       </div>
-      <div className="wrap archiveNote">
+      {!historical && <div className="wrap archiveNote">
         Chapter I Archive — Chapter II committees &amp; new competition formats
         (MUN, Debates, Moot Court, Youth Parliament &amp; more) dropping soon.
-      </div>
+      </div>}
       <div className="deckViewport">
         <div
           className={

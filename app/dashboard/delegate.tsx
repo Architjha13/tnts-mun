@@ -10,7 +10,8 @@ import {
 } from "@/lib/model";
 import { Options } from "./shared";
 import { Form } from "./form";
-export function Delegate({
+import { settings, accepting } from "@/lib/launch";
+export async function Delegate({
   r,
   profile,
   list,
@@ -21,15 +22,16 @@ export function Delegate({
   list: Committee[];
   edit: boolean;
 }) {
+  const flags=await settings();
   if (!delegatesOpen && (!r || edit))
     return (
       <section className="panel stack">
         <h3>Delegate registration</h3>
-        <p>Applications for the new season are paused.</p>
+        <p>{accepting(flags)?"Chapter II registration is open.":"Chapter II registrations are coming soon."}</p>
         <div className="row">
-          <DelegateButton />
+          <DelegateButton delegatesOpen={accepting(flags)}/>
           <a className="textLink" href="/secretariat-apply">
-            Apply for the Secretariat
+            Check Secretariat applications
           </a>
         </div>
       </section>

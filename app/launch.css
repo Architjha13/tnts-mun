@@ -1,0 +1,19 @@
+.seasonPage { padding-block:clamp(48px,7vw,108px); }
+.seasonPage h1,.launchWall h1 { font:750 clamp(1.9rem,5vw,4.5rem)/1.12 var(--display,Inter); letter-spacing:-.045em; margin:22px 0; overflow-wrap:anywhere; }
+.launchWall { padding:clamp(22px,5vw,72px); border:1px solid var(--stroke); border-top:3px solid var(--brand); background:linear-gradient(130deg,var(--panel) 55%,var(--wash)); }
+.launchWall .btn { margin-top:24px; }
+.previewBar { font:650 .78rem/1.6 var(--mono,monospace); padding:14px 5vw; text-align:center; color:var(--ink); background:var(--wash); }
+.previewBar a { text-decoration:underline; }
+.launchPills { display:flex; gap:8px; flex-wrap:wrap; }
+.launchPills button { padding:10px 15px; border-radius:99px; border:1px solid var(--outline); color:var(--ink); font:650 .72rem var(--mono,monospace); }
+.launchPills button[aria-pressed=true] { background:var(--brand); color:white; border-color:var(--brand); }
+.seasonGrid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.seasonGrid>* {min-width:0;}
+.eventPrint { padding:clamp(18px,2vw,34px); border:1px solid var(--stroke); border-top:3px solid var(--brand); background:var(--panel); overflow-wrap:anywhere; }
+.eventPrint h3 {font-size:clamp(1.3rem,2vw,2rem);}
+.eventPrint p { white-space:pre-line; }
+.eventPrint .row {margin-top:auto;}
+.chapterForm { margin-top:32px; }
+.chapterForm .micro {margin-top:12px;}
+.chapterForm [role=alert] {color:var(--accent);}
+@media(max-width:480px){.hero .intro .kicker{flex-wrap:wrap;row-gap:4px;}}

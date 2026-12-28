@@ -1,12 +1,12 @@
 import { MagneticButton } from "./effects";
 import { LockKeyhole, ArrowUpRight } from "lucide-react";
-import { delegatesOpen } from "@/lib/season";
 
-export function DelegateButton() {
+
+export function DelegateButton({delegatesOpen=false}:{delegatesOpen?:boolean}) {
   if (delegatesOpen)
     return (
       <MagneticButton>
-        <a className="btn line" href="/registration">
+        <a className="btn line" href="/register">
           Delegate registration <ArrowUpRight />
         </a>
       </MagneticButton>
@@ -26,30 +26,5 @@ export function DelegateButton() {
         </span>
       </a>
     </MagneticButton>
-  );
-}
-export function ClosedRegistration() {
-  return (
-    <div className="auth">
-      <section className="panel authPanel">
-        <div className="kicker">Delegate registration</div>
-        <h1>Opening Soon</h1>
-        <p>
-          Delegate registration is paused while we prepare the next edition. You
-          can apply to join the Secretariat now.
-        </p>
-        <div className="stack">
-          <a href="/#waitlist" className="btn line">
-            Join the First-Drop waitlist
-          </a>
-          <a href="/secretariat-apply" className="btn">
-            Secretariat Applications <ArrowUpRight />
-          </a>
-          <a href="/login" className="textLink">
-            Log in to an existing account
-          </a>
-        </div>
-      </section>
-    </div>
   );
 }

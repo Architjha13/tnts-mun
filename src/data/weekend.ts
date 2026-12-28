@@ -55,7 +55,7 @@ export const weekend = [
 export const questions = [
   [
     "Are the eight committees and Secretariat posters for Chapter II?",
-    "The eight agendas and all 19 posters are from Chapter I, our 2026 MUN. Chapter II will include Model UN, British Parliamentary Debate, Moot Court, Youth Parliament and Organic Debate. Secretariat applications and the First-Drop Waitlist are open. Join the waitlist for the new committees and registration dates.",
+    "The eight agendas and all 19 posters are from Chapter I, our 2026 MUN. Chapter II will include Model UN, British Parliamentary Debate, Moot Court, Youth Parliament and Organic Debate. Check the Chapter II listings and join the First-Drop Waitlist for updates.",
   ],
   [
     "Is the Executive Board (EB) biased or influenced by school/personal connections?",
@@ -71,7 +71,7 @@ export const questions = [
   ],
   [
     "How do committee and portfolio allotments work?",
-    "Our central allotment system considers your preferences, stated experience and committee balance. Chapter II allotment details will follow when delegate registration opens.",
+    "Our central allotment system considers your preferences, stated experience and committee balance. Check your inbox for an allotment confirmation after registering.",
   ],
   [
     "Can schools or colleges register as an official delegation?",
@@ -83,6 +83,6 @@ export const questions = [
   ],
   [
     "How can I join the TNTS Secretariat or Organizing Committee?",
-    "Chapter II Secretariat applications are open. We look for reliability, sharp execution and ownership. Show us what you delivered and how you took responsibility for it.",
+    "Check the Chapter II application page for the current intake status. We look for reliability, sharp execution and ownership. Show us what you delivered and how you took responsibility for it.",
   ],
 ] as const;

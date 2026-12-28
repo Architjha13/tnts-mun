@@ -2,9 +2,8 @@
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 
-const message =
-  "CHAPTER II // SECRETARIAT APPLICATIONS AND FIRST-DROP WAITLIST OPEN. DELEGATE REGISTRATION COMING SOON.";
-export function Announcement() {
+export function Announcement({open,team,live}:{open:boolean;team:boolean;live:boolean}) {
+  const message = "CHAPTER II // "+(live?"LIVE":"COMING SOON")+" · SECRETARIAT APPLICATIONS "+(team?"OPEN":"CLOSED")+" · "+(open?"PARTICIPANT REGISTRATION OPEN":"DELEGATE REGISTRATION COMING SOON")+" · FIRST-DROP WAITLIST OPEN.";
   const [stopped, set] = useState(false);
   return (
     <div

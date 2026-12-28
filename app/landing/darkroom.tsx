@@ -122,7 +122,7 @@ function Filmstrip({
     </div>
   );
 }
-export function Darkroom() {
+export function Darkroom({team}:{team:boolean}) {
   const [tier, filter] = useState<Tier>("all");
   const [desk, scatter] = useState(false);
   const [index, choose] = useState(0);
@@ -284,8 +284,8 @@ export function Darkroom() {
               </div>
               {!desk && (
                 <a className="joinTeam" href="/secretariat-apply">
-                  Chapter II applications are open.{" "}
-                  <strong>Join the Secretariat →</strong>
+                  {team?"Chapter II applications are open.":"Chapter II applications are closed."}{" "}
+                  <strong>{team?"Join the Secretariat →":"Check availability →"}</strong>
                 </a>
               )}
             </div>
@@ -323,7 +323,7 @@ export function Darkroom() {
           />
           {desk && (
             <a className="joinTeam" href="/secretariat-apply">
-              Chapter II applications are open. <strong>Join the Secretariat →</strong>
+              {team?"Chapter II applications are open.":"Chapter II applications are closed."} <strong>{team?"Join the Secretariat →":"Check availability →"}</strong>
             </a>
           )}
         </div>

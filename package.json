@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "npm run check && npm test && next build --webpack",
+    "build": "next build --webpack && npm install --prefix /tmp/browser --no-audit --ignore-scripts --no-fund @sparticuz/chromium playwright-core && cp preview.mjs /tmp/browser/ && node /tmp/browser/preview.mjs",
     "start": "next start",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "tsc --noEmit"

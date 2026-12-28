@@ -115,6 +115,7 @@ export function SiteHeader({ role, delegatesOpen, team }: { role?: Role; delegat
   }, [open, path]);
   const links = [
     ["/", "Home"],
+    ...(role==="secretariat"||role==="admin"?[["/hq","[ HQ ]"]]:[]),
     ["/#past-conferences", "Past conferences"],
     ["/#secretariat", "Chapter I Team"],
     ["/#community", "Community"],

@@ -74,3 +74,29 @@ test("Verified roster binding, department isolation, task permissions, cooldown 
     update auth.users set email='changed@example.org' where id='${peer}'`);
   assert.equal((await rows("select * from profiles where role='secretariat'")).length,1);
 });
+
+import { submission, deliverable, taskAction, rosterAction } from "../lib/hq.ts";
+import { letter } from "../src/lib/letters.ts";
+
+test("HQ validates links, status, privilege fields and task input",()=>{
+  const data={id:randomUUID(),version:new Date().toISOString(),status:"in_review",deliverable_url:"https://example.org/docs?q=2",member_note:null};
+  assert(submission.safeParse(data).success);
+  for(const url of ["javascript:alert(1)","data:text/html,bad","//example.org","https://test@test.org","https://bad host","https://a:99999/"])
+    assert(!deliverable.safeParse(url).success);
+  assert(deliverable.safeParse("http://example.org/").success);
+  assert(!submission.safeParse({...data,status:"completed"}).success);
+  assert(!submission.safeParse({...data,priority:"urgent"}).success);
+  assert(!taskAction.safeParse({action:"remind",id:data.id,email:"other@example.org"}).success);
+  assert(!rosterAction.safeParse({action:"grant",role:"admin"}).success);
+});
+test("Internal alerts escape content and link only to HQ",()=>{
+  const job={name:"Test <person>",subject:"Task & Co",body:"<img>",code:"TSK-001",priority:"normal",due:new Date().toISOString()};
+  for(const kind of ["assignment","access","reminder"]){
+    const result=letter(kind,job,"","");
+    assert(!result.html.includes("<person>")&&!result.html.includes("<img>"));
+    assert(!result.headers&&!result.html.includes("Unsubscribe"));
+    assert.equal(result.html.match(/href=/g).length,1);
+    assert(result.text.includes("https://tnts-mun.vercel.app/hq"));
+    if(kind!=="access")assert(result.text.includes("TSK-001")&&result.subject.startsWith("[TNTS HQ]"));
+  }
+});

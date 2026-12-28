@@ -10,3 +10,5 @@ dialog.mailConfirm { position:fixed; inset:0; margin:auto; width:min(92vw,480px)
 .mailConfirm::backdrop { background:#000a; }
 .mailConfirm label.mailToggle { display:flex; align-items:center; gap:.7rem; }
 .mailToggle input[type=checkbox] { width:1.15rem; height:1.15rem; accent-color:var(--brand); }
+
+.hqApplicant{min-width:0}.hqApplicant>.btn{margin:8px 0 20px}.hqApplicant>small{display:block;margin-bottom:16px}.hqApplicant .dossierRow{width:100%}

@@ -1,10 +1,12 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 
-export type Kind = "delegate" | "allotment" | "welcome" | "receipt" | "accepted" | "rejected" | "broadcast" | "test";
+export type HQKind = "access" | "assignment" | "reminder";
+export type Kind = HQKind | "delegate" | "allotment" | "welcome" | "receipt" | "accepted" | "rejected" | "broadcast" | "test";
 export type Job = {
   id: string; name: string; email: string; code?: string; department?: string;
   competition?:string; portfolio?:string;
+  priority?:string; due?:string|null;
   subject?: string; body?: string;
 };
 
@@ -33,7 +35,7 @@ export function validInvite(value: string) {
 export function letter(kind: Kind, job: Job, secret: string, invite: string) {
   const {code,department}=job;
   const name = containsGroupInvite(job.name) ? "there" : job.name;
-  if (["broadcast","test","delegate","allotment"].includes(kind) &&
+  if (["broadcast","test","delegate","allotment","access","assignment","reminder"].includes(kind) &&
       [job.subject,job.body,job.competition,job.portfolio].some(value => containsGroupInvite(value || ""))) {
     throw Error("Group invites are restricted to acceptance mail");
   }
@@ -42,6 +44,21 @@ export function letter(kind: Kind, job: Job, secret: string, invite: string) {
     ? origin+"/api/waitlist/unsubscribe?token="+signedId(job.id,secret) : "";
   let subject="", title="", lines:string[]=[], cta="", link="";
   switch(kind) {
+    case "access":
+      subject="Your TNTS HQ access is ready";
+      title="Welcome to the Chapter II Secretariat.";
+      lines=["Sign in with this email address to view your credentials, notices and assigned tasks. If you need an account, sign up with this address and verify your email first."];
+      cta="Open TNTS HQ";link=origin+"/hq";
+      break;
+    case "assignment":
+    case "reminder":
+      title=(job.subject||"").replace(/[\r\n]/g," ");
+      subject="[TNTS HQ] "+(kind==="assignment"?"Task Assigned: ":"Reminder: ")+title;
+      lines=[code+"  /  "+job.priority?.toUpperCase(),
+        job.due?"Due "+new Date(job.due).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"No set deadline",
+        job.body||""];
+      cta="View task in HQ";link=origin+"/hq";
+      break;
     case "delegate":
       subject="Chapter II registration received | "+code;
       title="Registration received.";

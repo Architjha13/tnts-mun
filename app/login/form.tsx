@@ -185,7 +185,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
         });
         if (error) throw error;
       }
-      window.location.replace("/dashboard");
+      window.location.replace(login && new URLSearchParams(window.location.search).get("next")==="/hq"?"/hq":"/dashboard");
     } catch (e) {
       const problem = e as { status?: number; code?: string };
       if (

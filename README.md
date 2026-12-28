@@ -19,7 +19,7 @@ For editing use `npm run dev`. The site uses the Supabase publishable key, RLS a
 ## Chapter I archive and account access
 
 - `/#secretariat` opens the Darkroom Deck. The ordered credits, original filenames and WebP paths are in `src/data/secretariat.ts`. Keep full 1080 by 1350 prints in `public/images/secretariat` with matching 156 by 195 files in `thumbs`.
-- `/signup` and `/register` create accounts. `/login` signs users in. All three use the same account card. Email links return to the existing `/auth/callback`. Seat applications at `/registration` are controlled separately.
+- `/signup` creates accounts and `/login` signs users in. Email links return to `/auth/callback`. `/register` accepts Chapter II entries without requiring an account. `/registration` redirects there.
 - The header shows **Admin Portal** only for the admin profile role. Role checks also run on the server. Sign-up sends only the name in user metadata.
 
 ## Edition II
@@ -31,8 +31,8 @@ For editing use `npm run dev`. The site uses the Supabase publishable key, RLS a
 
 - The public Secretariat form is at `/secretariat-apply`. No account is needed. Each email can apply once. The status starts at pending. The five stages end with a 1.5 second hold. After submission, save the candidate pass before leaving. The pass omits email, phone, gender and birth date.
 - Use `/dashboard/admin?tab=secretariat` to review applications. Search by application code or filter by either department preference, review status, state, strongest area, time commitment and travel. Open an applicant to read the answers. Export CSV includes all applications independent of those filters. Accepting an application never grants a staff role.
-- For a new Supabase project, run the baseline setup above and then [the Secretariat migration](supabase/migrations/create_secretariat_applications.sql) followed by [the waitlist migration](supabase/migrations/create_waitlist.sql) and [the dossier migration](supabase/migrations/upgrade_secretariat_applications.sql). Then apply [security and email delivery](supabase/migrations/security_hardening_and_emails.sql) and complete the server settings below.
-- Delegate intake is paused in the portal and Postgres. See [the season controls](TNTS-launch.md#season-controls) before reopening. Existing accounts still work. The eight historical committees in `src/data/committees.ts` are independent of the next edition's settings.
+- For a new Supabase project, run the baseline setup above and then [the Secretariat migration](supabase/migrations/create_secretariat_applications.sql) followed by [the waitlist migration](supabase/migrations/create_waitlist.sql) and [the dossier migration](supabase/migrations/upgrade_secretariat_applications.sql). Then apply [security and email delivery](supabase/migrations/security_hardening_and_emails.sql) followed by [Launch Control](supabase/migrations/chapter2_launch_control.sql) and complete the server settings below.
+- Use [Launch Control](TNTS-launch.md#season-controls) at `/admin` to prepare and release Chapter II. Keep the legacy registration policies in place. Chapter I committees in `src/data/committees.ts` are independent.
 
 ## Chapter II email operations
 

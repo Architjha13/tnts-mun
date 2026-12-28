@@ -4,27 +4,21 @@ This is the setup order for a new installation. For the TNTS MUN project already
 
 ## Season controls
 
-The [First-Drop waitlist](https://tnts-mun.vercel.app/#waitlist) accepts one entry per email while delegate registration is paused. Use [Admin > Waitlist](https://tnts-mun.vercel.app/dashboard/admin?tab=waitlist) to search or export contacts. The team is responsible for sending any launch alerts. The portal does not send messages or allot seats automatically. Before reopening, review the priority list and plan your first round of allotments. Reopening hides the public form. Existing entries remain available to admins.
+Sign in at [Launch Control](https://tnts-mun.vercel.app/admin?tab=launch). The initial settings preserve open Secretariat applications. The other three switches start off. Each confirmed change takes effect on the next request. Forms check the switches again on submission.
 
-The contact link uses `OFFICIAL_CONTACT_EMAIL` in `app/landing/community.tsx`. Verify mailbox delivery separately.
+1. Add competitions under **Committees & Formats**. Use a lower display number to move a card up. Team sizes and capacity include the lead. A payment reference goes to manual review. No payment is collected by this form.
+2. While listings are hidden, set completed entries to **Published**. Enable **Admin Preview** to view published cards and validate the forms without saving or sending mail. Drafts remain hidden. Once listings are live, publishing a card immediately makes it public.
+3. When ready, turn on **Chapter II committees & formats**. The Chapter I belt stays accessible from the archive button. Open **Delegate & participant registrations** to accept entries. Both switches must be on. Closing listings pauses intake too. Turn off registrations first if you want them to stay locked when listings return.
+4. Use **Chapter II edition status** for the public badge independently. **Secretariat applications** controls the dossier form and submissions separately.
+5. **Prepare Waitlist Announcement** opens a draft. Verify the public page and preview the message before sending. Switches never send announcements. The waitlist remains available.
+6. In **Delegates**, filter or export the current selection, review payments, record assignments and confirm whether to email the lead. Review Gmail Sent before following up on uncertain delivery. Keep exports private.
 
-Secretariat applications are open at [the public form](https://tnts-mun.vercel.app/secretariat-apply). The [admin tab](https://tnts-mun.vercel.app/dashboard/admin?tab=secretariat) supports filtering, status changes and export of the full list. Keep exported files private. Applications are separate from accounts. Verify the person independently before granting any role.
-
-New delegate registrations and delegate edits are paused. Existing users can log in. No new Vercel settings are required. For a new database, run the four files in step 1 in order.
-
-To reopen delegate intake later, prepare actual committees under **Admin > Conference**, check **Accept registrations** for approved committees and confirm the intake date. Only at launch, remove the two pause policies below in Supabase SQL Editor and deploy with `delegatesOpen` set to `true` in `lib/season.ts`. The other access rules remain in force.
-
-```sql
-begin;
-drop policy season_pause_new on public.registrations;
-drop policy season_pause_edits on public.registrations;
-commit;
-```
+Keep the legacy account registration pause and `lib/season.ts` in place. Chapter II uses separate registrations and competitions. The Conference tab still manages legacy records. Neither applying nor receiving an allotment grants a portal role.
 
 ## 1. Create Supabase and configure email
 
 1. Open [Supabase](https://supabase.com/dashboard) and select your free organization. Choose **New project**, enter **TNTS MUN Portal**, generate a long database password and save it in a password manager. Pick Mumbai, ap-south-1. Wait for the project to be healthy. Check the price before confirming.
-2. For a fresh database only, open **SQL Editor**, choose **New query**, paste the whole `supabase/TNTS-setup.sql` file, and click **Run**. It creates five tables, policies, restricted column permissions, a profile trigger, health query, roster and CSV functions. Next run `supabase/migrations/create_secretariat_applications.sql` once to add the applications table, review policies, export and delegate pause. Then run `supabase/migrations/create_waitlist.sql` for waitlist entries and the protected search and export functions. Finally run `supabase/migrations/upgrade_secretariat_applications.sql` to install the new dossier checks. Keep `tnts_private` out of the Data API's exposed schemas. Keep the Data API enabled for `public`. Verify the following in SQL Editor.
+2. For a fresh database only, open **SQL Editor**, choose **New query**, paste the whole `supabase/TNTS-setup.sql` file, and click **Run**. It creates five tables, policies, restricted column permissions, a profile trigger, health query, roster and CSV functions. Next run `supabase/migrations/create_secretariat_applications.sql` once to add the applications table, review policies, export and delegate pause. Then run `supabase/migrations/create_waitlist.sql` for waitlist entries and the protected search and export functions. Finally run `supabase/migrations/upgrade_secretariat_applications.sql` to install the new dossier checks. Apply `supabase/migrations/security_hardening_and_emails.sql` and `supabase/migrations/chapter2_launch_control.sql` in that order. Follow the [mail setup](README.md#chapter-ii-email-operations) to configure the intake gateway. Keep `tnts_private` out of the Data API's exposed schemas. Keep the Data API enabled for `public`. Verify the following in SQL Editor.
 
 ```sql
 select public.health_check();
@@ -181,9 +175,9 @@ During the pause, check that **Opening Soon** appears on the home page and `/reg
 
 - [ ] Open the home page on a phone and a desktop. Start in dark mode, switch to light, reload, visit Login and switch back. Check all 14 photos, arrow keys, close button and Escape. Check the social links and embedded player once configured.
 - [ ] Sign up with an account you control. Keep the first account for administration. Confirm the UUID in Authentication and assign the admin role using step 2. Log out and back in. The public Login page must have only email and password, with no role picker. Never use the placeholder password.
-- [ ] Under **Admin > Conference**, add the actual committees, agenda and HTTPS guide links. Check **Accept registrations** only for approved committees. Publish itinerary sessions in IST. Registration remains closed until a committee is accepting applications. Confirm the real event dates and location before setting their environment variables.
+- [ ] In a staging database, test the four switches and confirm published and draft listings behave as described above. Test the registration lock and the waitlist link in a signed-out browser.
 - [ ] In a separate browser use another account you control for a delegate. No real participant information is needed for testing. With confirmation off, signup should open the delegate dashboard immediately. With confirmation on, complete the email step. Try a bad password, an empty field and mismatched passwords.
-- [ ] Submit an application. Check that the delegate cannot see other users, open the admin view or change role. As admin request a correction, resubmit as delegate, then approve and allot a portfolio. Refresh the delegate dashboard and verify the same committee, guide and portfolio. Confirm that a duplicate seat is refused and that only the assigned board can see this seat.
+- [ ] Submit a solo entry and a team entry in staging. Verify the codes, payment review, portfolio, filtered export and email confirmation with a test mailbox. Check that ordinary accounts cannot change roles or read other entries.
 - [ ] Assign one secretariat task and one training lesson. Check completion from the assigned user, then verify the updated totals under Departments. Log in as a board member and confirm only their own committee roster appears.
 - [ ] As admin click **Export CSV**. Store it in an encrypted folder. Match the row count to the profiles table and the populated registration timestamps to the registrations table. Include a sign-up without an application in this check. The file omits passwords, tokens and password hashes. It is an account and registration export, not a restorable Auth or full database backup. Potential spreadsheet formulas are escaped.
 - [ ] With SMTP configured, request a reset, open the newest email link in the same browser and save a new password. Check the old password fails and the new password works. Confirm sign-out protects the dashboard on reload. Test signed-out redirects, an unknown route, and the health endpoint.
@@ -195,7 +189,8 @@ During the pause, check that **Opening Soon** appears on the home page and `/reg
 | --- | --- |
 | app/landing, lib/gallery.json, lib/media.ts | Home, lightbox, recap and social links |
 | app/layout.tsx, app/globals.css, proxy.ts | Theme before first paint, page metadata, security headers and session refresh |
-| app/login, app/signup, app/register, app/registration, app/forgot-password, app/reset-password, app/auth | Supabase Auth and fixed callbacks |
+| app/login, app/signup, app/forgot-password, app/reset-password, app/auth | Supabase Auth and fixed callbacks |
+| app/register, app/api/register, app/api/admin, lib/launch.ts | Chapter II intake, settings, competitions and delegate review |
 | app/dashboard, lib/db.ts, lib/model.ts | Server role checks, registration, allotment, committees, tasks and validation |
 | app/api/health, app/api/export, lib/csv.ts | Database probe and admin download |
 | supabase/TNTS-setup.sql, tests | SQL Editor script and isolated regression checks |

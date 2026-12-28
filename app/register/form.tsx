@@ -16,9 +16,10 @@ export function RegistrationForm({items,initial,preview}:{items:Competition[];in
   useEffect(()=>{if(code) receipt.current?.focus();},[code]);
   function choose(c:Competition){pick(c);resize(c.team_size_min);fail("");}
   const alternatives=items.filter(c=>c.format===item.format && c.id!==item.id && c.team_size_min<=size && c.team_size_max>=size);
-  if(code) return <div ref={receipt} tabIndex={-1} role="status" className="panel stack">
+  if(code) return <div ref={receipt} tabIndex={-1} role="status" className="entryReceipt stack">
+    <div className="micro">[ DOSSIER 03 // {preview?"VALIDATION":"FILED"} ]</div>
     <h3>{preview?"Validation passed. No record or email created.":"Registration received"}</h3>
-    <strong>{code}</strong>
+    <strong>{code}</strong><p>{item.name} · {names[item.format]}</p>
     {preview?<button className="btn" onClick={()=>done("")}>Test another entry</button>:<p>Save this code. Your allotment will be confirmed separately.</p>}
   </div>;
   return <form className="panel stack chapterForm" onSubmit={async e=>{
@@ -44,11 +45,16 @@ export function RegistrationForm({items,initial,preview}:{items:Competition[];in
     finally{setBusy(false);}
   }}>
     <input className="intakeTrap" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true"/>
-    <div className="micro">01 / Competition</div>
+    <div className="micro">01 / Choose a format</div>
+    <div className="formatKeys" role="group" aria-label="Competition format">
+      {formats.map((k,i)=>{
+        const option=items.find(c=>c.format===k);
+        return <button type="button" disabled={!option} key={k} aria-pressed={k===item.format}
+          onClick={()=>option&&choose(option)}><small>0{i+1} / {!option?"CLOSED":item.format===k?"SELECTED":"OPEN"}</small>
+          {k==="bp_debate"?"BP Debate":names[k]}</button>;
+      })}
+    </div>
     <div className="seasonGrid">
-      <label>Format<select value={item.format} onChange={e=>choose(items.find(c=>c.format===e.target.value)!)}>
-        {formats.filter(k=>items.some(c=>c.format===k)).map(k=><option key={k} value={k}>{names[k]}</option>)}
-      </select></label>
       <label>First choice<select value={item.id} onChange={e=>choose(items.find(c=>c.id===e.target.value)!)}>
         {items.filter(c=>c.format===item.format).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
       </select></label>
@@ -65,6 +71,7 @@ export function RegistrationForm({items,initial,preview}:{items:Competition[];in
       <label>City and state<input name="city" required minLength={2} maxLength={140}/></label>
     </div>
     {Array.from({length:size-1},(_,i)=><div key={i} className="stack"><strong>Team member {i+2}</strong><div className="seasonGrid"><Contact prefix={i+"_"}/></div></div>)}
+    <div className="micro">03 / Experience &amp; submission</div>
     <label>Experience summary<textarea name="experience" placeholder="First time? Tell us what interests you." required minLength={2} maxLength={1800} rows={4}/></label>
     {!!item.fee_inr && <label key={item.id}>Fee ₹{item.fee_inr} · UPI reference if paid (optional)<input name="utr" minLength={4} maxLength={64}/></label>}
     <p role="alert">{error}</p>

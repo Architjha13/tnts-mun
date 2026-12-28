@@ -14,7 +14,7 @@ export const POST=adminPost(rosterAction,async(db,input)=>{
   if(application){
     const {data}=await db.from("secretariat_applications").select("email")
       .eq("id",application).eq("status","accepted").maybeSingle();
-    if(!data||data.email.trim().toLowerCase()!==email) return fail("Check acceptance and email first.",409);
+    if(!data?.email||data.email.trim().toLowerCase()!==email) return fail("Check acceptance and email first.",409);
   }
   const {data:existing,error:lookup}=await roster.select("id,active").eq("email",email).maybeSingle();
   if(lookup) return fail("Could not check roster.",503);

@@ -21,7 +21,7 @@ export function Grant({applicant:a}:{applicant?:Applicant}){
         <div className="micro">[ SECRETARIAT / CLEARANCE ]</div>
         <h3>Grant HQ access?</h3>
         <label>Full name<input required name="full_name" maxLength={100} defaultValue={a?.full_name}/></label>
-        <label>Verified account email<input required name="email" type="email" readOnly={!!a} defaultValue={a?.email}/></label>
+        <label>Verified account email<input required name="email" type="email" readOnly={!!a?.email} defaultValue={a?.email}/></label>
         <label>Department<input required name="department" maxLength={100} list="team-options" defaultValue={a?.department}/></label>
         <label>Designation<input required name="designation" maxLength={100} defaultValue="Secretariat Member"/></label>
         <label className="mailToggle"><input type="checkbox" name="notify" defaultChecked/> Email access instructions</label>

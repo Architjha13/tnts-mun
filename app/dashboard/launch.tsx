@@ -18,26 +18,26 @@ export function Launch({flags}:{flags:Settings}){
   const {busy,notice,post}=useCommand();
   const target=flags[selected]?1:2;
   if(!flags.updated_at) return <p className="notice">Settings unavailable. Refresh to reconnect.</p>;
-  return <section className="stack launchAdmin">
-    <div className="split"><h3>Launch Control</h3><small>CHAPTER II / PUBLIC SETTINGS</small></div>
+  return <section className="stack launchAdmin mission">
+    <div className="split missionTitle"><h3>Launch Control</h3><small>[ MISSION CONTROL // CH. II ]</small></div>
     <p>Each switch takes effect on the next page load. Changes never send announcements.</p>
     <div className="controlBoard">
       {switches.map((key,i)=>{
         const [label,off,on,help]=labels[key];
         const prepare=key==="chapter2_committees_live"?"formats":key==="delegate_apps_open"?"delegates":"";
-        return <div key={key} className="switchUnit">
+        return <div key={key} className="switchUnit" data-live={flags[key]}>
           <div className="split">
-            <span className="micro">0{i+1} / {flags[key]?on:off}</span>
+            <span className="micro">0{i+1} / <b>{flags[key]?(key==="delegate_apps_open"&&!flags.chapter2_committees_live?"ARMED":"LIVE"):"STANDBY"}</b></span>
             <button className="lever" role="switch" aria-label={label} aria-checked={flags[key]} disabled={busy}
               onClick={()=>{select(key);modal.current?.showModal();}}><span/></button>
           </div>
-          <h4>{label}</h4><p>{help}</p>
+          <h4>{label}</h4><p><strong>{flags[key]?on:off}</strong> · {help}</p>
           {prepare && <a className="textLink" href={"/dashboard/admin?tab=announcements&prepare="+prepare}>Prepare Waitlist Announcement ↗</a>}
         </div>;
       })}
     </div>
     {flags.delegate_apps_open&&!flags.chapter2_committees_live && <p className="notice">Registration is armed but blocked until competitions are visible.</p>}
-    <div className="split"><small>Updated {new Date(flags.updated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST</small>
+    <div className="split missionTime"><small>LAST UPDATED / {new Date(flags.updated_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})} IST</small>
       <button className="textLink" onClick={()=>router.refresh()}>Refresh settings</button></div>
     <p role="status">{notice}</p>
     <PreviewSwitch register/>

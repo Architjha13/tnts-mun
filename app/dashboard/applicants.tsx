@@ -237,7 +237,7 @@ export async function Applicants({
             assigned={r.accepted_department} accepted={r.accepted_delivery}
             rejected={r.rejected_delivery} />
         </DossierDrawer>
-          {r.status==="accepted"&&<Grant applicant={{id:r.id,full_name:r.full_name,email:r.email,department:r.accepted_department||r.primary_department||""}}/>}
+          {r.status==="accepted"&&<Grant applicant={{id:r.id,full_name:r.full_name||"",email:r.email||"",department:r.accepted_department||r.primary_department||""}}/>}
         </div>
       ))}
       <div className="row">

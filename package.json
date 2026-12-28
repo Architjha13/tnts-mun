@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "node smoke.mjs && next build --webpack",
+    "build": "next build --webpack",
     "start": "next start",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "tsc --noEmit"

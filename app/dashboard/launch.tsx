@@ -61,10 +61,11 @@ export function Launch({flags}:{flags:Settings}){
 }
 
 export function Manager({items}:{items:Competition[]}){
+  const [revision,resetEditor]=useState(0);
   const [edit,choose]=useState<Competition|null>(null);
   const modal=useRef<HTMLDialogElement>(null);
   const {busy,notice,post,say}=useCommand();
-  function open(item:Competition|null){say("");choose(item);modal.current?.showModal();}
+  function open(item:Competition|null){say("");resetEditor(n=>n+1);choose(item);modal.current?.showModal();}
   async function save(form:FormData){
     const fields=Object.fromEntries(form) as Record<string,unknown>;
     for(const k of ["team_size_min","team_size_max","display_order","capacity","fee_inr"]) fields[k]=fields[k]===""?null:Number(fields[k]);
@@ -91,7 +92,7 @@ export function Manager({items}:{items:Competition[]}){
       </div>
     </article>)}
     <dialog ref={modal} data-lenis-prevent="" className="mailConfirm editorDialog" aria-label="Competition editor">
-      <form className="stack" key={edit?.id||"new"} onSubmit={e=>{e.preventDefault();void save(new FormData(e.currentTarget));}}>
+      <form className="stack" key={revision} onSubmit={e=>{e.preventDefault();void save(new FormData(e.currentTarget));}}>
         <div className="split"><h3>{edit?"Edit competition":"New competition"}</h3><button type="button" className="textLink" onClick={()=>modal.current?.close()}>Close</button></div>
         <div className="seasonGrid">
           <label>Name<input name="name" required maxLength={130} defaultValue={edit?.name}/></label>
